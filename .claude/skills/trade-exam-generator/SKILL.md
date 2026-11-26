@@ -10,6 +10,7 @@ description: 국제무역사 1급 문제를 만든다. 무역결제(송금, 환�
 ## 자료
 - `references/payment-notes.md`: 무역결제 출제 근거. 주제 코드 [P1]~[P9].
 - `references/customs-notes.md`: 관세법·FTA 출제 근거. 주제 코드 [C1]~[C12].
+- `references/trade-english-vocab.md`: 62·63회 기출에서 뽑은 무역영어 빈출 표현과 기출 예문. 영문 지문형(T6) 문제를 만들 때 이 표현과 문체를 쓴다.
 - **문제를 만들기 전에 요청 범위에 해당하는 노트 파일을 반드시 읽는다.** 범위를 말하지 않으면 두 파일을 모두 읽는다.
 - `references/question-patterns.md`: 유형(T1~T8), 오답 만드는 법, 예시 문제. 처음 사용할 때 읽는다.
 
