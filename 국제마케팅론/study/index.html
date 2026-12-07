@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국제마케팅론 기말 대비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 시험 직전 책상 위 — 차분하고 정확하게, 군더더기 없이
+   IDEA: OMR 답안지. 문항 번호마다 마킹 칸이 있고, 채점되면 빨갛게/까맣게 표시된다
+   PICTURE: 상단의 OMR 마킹 띠(전 문항 진행 상황) + 지금 풀고 있는 문제지 한 장
+   COLOUR and TYPE: 흰 종이, 먹색 잉크, OMR 인쇄 빨강 하나. Gothic A1 800 제목 + Noto Sans KR 본문
+   LAYOUT: 머리말(시험 정보) → 모드 탭 → OMR 띠 → 문제지 카드. 600px 이하 한 줄로 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141417);--paper:light-dark(#fbf8f6,#1d1d22);--ink:light-dark(#1b1b1f,#ececf0);
+--mute:light-dark(#6b6b74,#9c9ca6);--line:light-dark(#ead9d6,#3a3036);--red:light-dark(#d6332b,#ff6a5f);
+--redbg:light-dark(#fdecea,#3a1f1e);--ok:light-dark(#1b1b1f,#ececf0);--okbg:light-dark(#eef0f4,#2a2b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Gothic A1","Noto Sans KR",sans-serif;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,42px)}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 64px}
+header{border-bottom:3px solid var(--red);padding-bottom:18px;margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--mute);font-size:14px}
+.meta b{color:var(--red);font-size:20px;font-family:"Gothic A1";font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
+.tabs button{font-weight:700}
+.sub{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.chips button{min-height:38px;padding:0 12px;font-size:14px}
+.omr{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}
+.omr button{width:34px;min-height:34px;height:34px;padding:0;border-radius:50%;font-size:12px;border:1.5px solid var(--red);color:var(--red);background:transparent}
+.omr button.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.omr button.no{background:var(--red);color:#fff}
+.omr button.cur{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.sheet{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.qh{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:10px}
+.tag{color:var(--red);font-weight:700}
+.qt{font-size:18px;font-weight:500;white-space:pre-line;margin:0 0 18px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.opts button .n{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:12px;margin-top:1px}
+.opts button.sel .n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opts button.right{border-color:var(--ink);background:var(--okbg)}
+.opts button.wrong{border-color:var(--red);background:var(--redbg)}
+.tf{grid-template-columns:1fr 1fr}.tf button{justify-content:center;font-size:28px;font-weight:800;min-height:72px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;white-space:pre-line}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--redbg)}
+.fb strong{display:block;font-family:"Gothic A1";font-size:18px;margin-bottom:4px}
+.fb.no strong{color:var(--red)}
+.ref{color:var(--mute);font-size:13px;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.score{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:12px}
+.score b{color:var(--ink);font-size:18px}
+.card{min-height:280px;display:grid;place-items:center;text-align:center;cursor:pointer;user-select:none;position:relative;white-space:pre-line}
+.card .face{font-family:"Gothic A1";font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.25}
+.card .back{font-size:18px;line-height:1.7;max-width:60ch}
+.card .hint{position:absolute;bottom:12px;left:0;right:0;font-size:13px;color:var(--mute)}
+.card.flipped{background:var(--bg);border-color:var(--red)}
+@media(prefers-reduced-motion:no-preference){.card{transition:background .2s,border-color .2s}}
+.list{display:grid;gap:10px}
+.item{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.item .a{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);white-space:pre-line}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+@media(max-width:600px){.qt{font-size:17px}.omr button{width:30px;height:30px;min-height:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>국제마케팅론 기말고사 대비</h1>
+  <div class="meta">
+    <span><b id="dday">D-?</b></span>
+    <span>12월 16일(수) 16:00–17:00</span>
+    <span>경상대학 1호관 0310호</span>
+    <span>범위 Ch.7–11 · O/X · 객관식 · 단답형 · 기타</span>
+  </div>
+</header>
+
+<div class="sub">단원</div>
+<div class="row chips" id="chaps"></div>
+
+<div class="tabs" role="tablist">
+  <button id="t-quiz" class="on">문제풀이</button>
+  <button id="t-card">플래시카드</button>
+  <button id="t-wrong">오답노트</button>
+</div>
+
+<section id="v-quiz">
+  <div class="row chips" id="types"></div>
+  <div class="omr" id="omr" aria-label="문항 진행"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="score" id="score"></div>
+  <div class="row" style="margin-top:12px"><button id="shuf">문제 섞기</button><button id="reset">채점 기록 지우기</button></div>
+</section>
+
+<section id="v-card" hidden>
+  <div class="row chips" style="margin-bottom:12px"><button id="c-all" class="on">전체 카드</button><button id="c-weak">모르는 카드만</button><button id="c-shuf">섞기</button></div>
+  <div class="sheet card" id="card" tabindex="0"></div>
+  <div class="nav"><button id="c-prev">← 이전</button><span class="row"><button id="c-no">모르겠어요</button><button id="c-yes" class="pri">알아요</button></span><button id="c-next">다음 →</button></div>
+  <div class="score" id="c-score"></div>
+</section>
+
+<section id="v-wrong" hidden>
+  <div class="row" style="margin-bottom:12px"><button id="w-retry" class="pri">틀린 문제만 다시 풀기</button></div>
+  <div class="list" id="wlist"></div>
+</section>
+</div>
+
+<script src="data/ch07.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CH=window.CHAPTERS||[];
+const TYPES=[['all','전체'],['tf','O/X'],['mc','객관식'],['sa','단답형'],['etc','서술·계산']];
+const TNAME={tf:'O/X',mc:'객관식',sa:'단답형',etc:'서술·계산'};
+const KEY='imk-study-v1';
+let S={res:{},cards:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let chap='all',ftype='all',onlyWrong=false,order=null,pos=0,draft=null;
+let cardMode='all',cardOrder=null,cpos=0,flipped=false;
+
+// D-day
+{const t=new Date(),d=new Date(2026,11,16),n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+ $('dday').textContent=n>0?'D-'+n:n===0?'D-DAY':'시험 종료';}
+
+const allQ=()=>CH.filter(c=>chap==='all'||c.id===chap).flatMap(c=>c.questions.map((q,i)=>({...q,key:c.id+'-'+i,ch:c.id})));
+const allC=()=>CH.filter(c=>chap==='all'||c.id===chap).flatMap(c=>c.cards.map((x,i)=>({...x,key:c.id+'-'+i,ch:c.id})));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function pool(){
+  let q=allQ().filter(x=>ftype==='all'||x.type===ftype);
+  if(onlyWrong)q=q.filter(x=>S.res[x.key]&&!S.res[x.key].ok);
+  if(order){const m=new Map(q.map(x=>[x.key,x]));const o=order.filter(k=>m.has(k)).map(k=>m.get(k));if(o.length===q.length)return o}
+  return q;
+}
+
+function renderChips(){
+  $('chaps').innerHTML=[['all','전체']].concat(CH.map(c=>[c.id,c.title])).map(([v,l])=>`<button data-v="${esc(v)}" class="${chap===v?'on':''}">${esc(l)}</button>`).join('');
+  $('types').innerHTML=TYPES.map(([v,l])=>`<button data-v="${v}" class="${ftype===v&&!onlyWrong?'on':''}">${l}</button>`).join('')+(onlyWrong?'<button class="on" data-v="__w">오답만 ✕</button>':'');
+}
+
+const norm=s=>String(s).toLowerCase().replace(/[\s()\[\]{}.,·\-_/'"’~]/g,'');
+function gradeSA(q,v){const n=norm(v);if(!n)return false;return [q.a,...(q.accept||[])].some(a=>{const m=norm(a);return n===m||(m.length>=2&&n.includes(m))})}
+
+function renderQuiz(){
+  const P=pool();
+  if(pos>=P.length)pos=Math.max(0,P.length-1);
+  $('omr').innerHTML=P.map((q,i)=>{const r=S.res[q.key];return `<button data-i="${i}" class="${r?(r.ok?'ok':'no'):''} ${i===pos?'cur':''}" aria-label="${i+1}번">${i+1}</button>`}).join('')||'<span class="sub">해당 문제가 없어요</span>';
+  const done=P.filter(q=>S.res[q.key]),ok=done.filter(q=>S.res[q.key].ok).length;
+  $('score').innerHTML=`<span>푼 문제 <b>${done.length}</b> / ${P.length}</span><span>정답 <b>${ok}</b></span><span>오답 <b>${done.length-ok}</b></span><span>정답률 <b>${done.length?Math.round(ok/done.length*100):0}%</b></span>`;
+  const q=P[pos];
+  if(!q){$('sheet').innerHTML='<div class="empty">'+(onlyWrong?'틀린 문제가 없어요. 잘했어요!':'문제가 없어요')+'</div>';return}
+  const r=S.res[q.key];
+  let body='';
+  if(q.type==='tf'){
+    body=`<div class="opts tf">${[true,false].map(v=>{let c='';if(r){if(v===q.a)c='right';else if(r.given===v)c='wrong'}return `<button data-tf="${v}" class="${c}">${v?'O':'X'}</button>`}).join('')}</div>`;
+  }else if(q.type==='mc'){
+    body=`<div class="opts">${q.choices.map((c,i)=>{let k='';if(r){if(i===q.a)k='right';else if(r.given===i)k='wrong'}else if(draft===i)k='sel';return `<button data-mc="${i}" class="${k}"><span class="n">${i+1}</span><span>${esc(c)}</span></button>`}).join('')}</div>`;
+  }else if(q.type==='sa'){
+    body=`<input type="text" id="ans" placeholder="답을 입력하고 Enter" value="${esc(r?r.given:'')}" ${r?'disabled':''} autocomplete="off">${r?'':'<div class="row" style="margin-top:10px"><button class="pri" id="chk">채점</button><button id="giveup">모르겠어요</button></div>'}`;
+  }else{
+    body=`<textarea id="ans" placeholder="먼저 직접 써보고 모범답안과 비교하세요" ${r?'disabled':''}>${esc(r?r.given:'')}</textarea>${r?'':'<div class="row" style="margin-top:10px"><button class="pri" id="show">모범답안 보기</button></div>'}`;
+  }
+  let fb='';
+  if(r||(q.type==='etc'&&draft==='shown')){
+    const ans=q.type==='tf'?(q.a?'O':'X'):q.type==='mc'?`${q.a+1}번 ${q.choices[q.a]}`:q.a;
+    if(q.type==='etc'&&!r){
+      fb=`<div class="fb ok"><strong>모범답안</strong>${esc(ans)}<div class="ref">강의안 ${esc(q.ref||'')}</div><div class="row" style="margin-top:10px"><button data-self="1" class="pri">맞혔어요</button><button data-self="0">틀렸어요</button></div></div>`;
+    }else{
+      fb=`<div class="fb ${r.ok?'ok':'no'}"><strong>${r.ok?'정답':'오답'}</strong>${'정답: '+esc(ans)}${q.exp?'\n'+esc(q.exp):''}<div class="ref">강의안 ${esc(q.ref||'')}</div>${(q.type==='sa'||q.type==='etc')?`<div class="row" style="margin-top:10px"><button data-self="${r.ok?0:1}">${r.ok?'틀린 걸로 바꾸기':'맞은 걸로 인정'}</button></div>`:''}</div>`;
+    }
+  }
+  $('sheet').innerHTML=`<div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · Ch.${esc(q.ch)}</span><span>${pos+1} / ${P.length}</span></div>
+  <p class="qt">${esc(q.q)}</p>${body}${q.type==='mc'&&!r?'<div class="row" style="margin-top:10px"><button class="pri" id="chk">채점</button></div>':''}${fb}
+  <div class="nav"><button id="prev" ${pos?'':'disabled'}>← 이전</button><button id="next" ${pos<P.length-1?'':'disabled'}>다음 →</button></div>`;
+  const a=$('ans');if(a&&!r&&q.type==='sa')a.focus({preventScroll:true});
+}
+
+function mark(q,given,ok){S.res[q.key]={given,ok};save();draft=null;renderQuiz()}
+
+$('sheet').addEventListener('click',e=>{
+  const P=pool(),q=P[pos];if(!q)return;const b=e.target.closest('button');if(!b)return;
+  if(b.id==='prev'){pos--;draft=null;return renderQuiz()}
+  if(b.id==='next'){pos++;draft=null;return renderQuiz()}
+  if(b.dataset.self!==undefined){const v=$('ans');mark(q,S.res[q.key]?S.res[q.key].given:(v?v.value:''),b.dataset.self==='1');return}
+  if(S.res[q.key])return;
+  if(b.dataset.tf!==undefined){const v=b.dataset.tf==='true';return mark(q,v,v===q.a)}
+  if(b.dataset.mc!==undefined){draft=+b.dataset.mc;return renderQuiz()}
+  if(b.id==='chk'){if(q.type==='mc'){if(draft===null)return;return mark(q,draft,draft===q.a)}const v=$('ans').value;return mark(q,v,gradeSA(q,v))}
+  if(b.id==='giveup')return mark(q,'',false);
+  if(b.id==='show'){const t=$('ans').value;draft='shown';renderQuiz();$('ans').value=t}
+});
+$('sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ans'&&e.target.tagName==='INPUT'){const q=pool()[pos];mark(q,e.target.value,gradeSA(q,e.target.value))}});
+$('omr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=+b.dataset.i;draft=null;renderQuiz()});
+$('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chap=b.dataset.v;pos=0;cpos=0;order=null;cardOrder=null;renderAll()});
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='__w')onlyWrong=false;else{ftype=b.dataset.v;onlyWrong=false}pos=0;draft=null;renderAll()});
+$('shuf').onclick=()=>{order=shuffle(pool().map(q=>q.key));pos=0;draft=null;renderQuiz()};
+const confirmBtn=$('reset');let armed=false;
+confirmBtn.onclick=()=>{if(!armed){armed=true;confirmBtn.textContent='정말 지울까요? 한 번 더 누르기';setTimeout(()=>{armed=false;confirmBtn.textContent='채점 기록 지우기'},3000);return}
+  allQ().forEach(q=>delete S.res[q.key]);save();armed=false;confirmBtn.textContent='채점 기록 지우기';pos=0;renderAll()};
+
+// 플래시카드
+function cpool(){let c=allC();if(cardMode==='weak')c=c.filter(x=>S.cards[x.key]!=='y');
+  if(cardOrder){const m=new Map(c.map(x=>[x.key,x]));const o=cardOrder.filter(k=>m.has(k)).map(k=>m.get(k));if(o.length===c.length)return o}return c}
+function renderCard(){
+  const C=cpool();if(cpos>=C.length)cpos=Math.max(0,C.length-1);const c=C[cpos];
+  $('c-all').classList.toggle('on',cardMode==='all');$('c-weak').classList.toggle('on',cardMode==='weak');
+  const all=allC(),known=all.filter(x=>S.cards[x.key]==='y').length;
+  $('c-score').innerHTML=`<span>${C.length?cpos+1:0} / ${C.length}</span><span>알아요 <b>${known}</b></span><span>모르겠어요 <b>${all.filter(x=>S.cards[x.key]==='n').length}</b></span><span>전체 <b>${all.length}</b></span>`;
+  const el=$('card');el.classList.toggle('flipped',flipped);
+  if(!c){el.innerHTML='<div class="empty">모르는 카드가 없어요. 전부 외웠어요!</div>';return}
+  const st=S.cards[c.key];
+  el.innerHTML=flipped?`<div class="back">${esc(c.b)}</div><div class="hint">탭하면 앞면 · Ch.${esc(c.ch)}</div>`:`<div class="face">${esc(c.f)}</div><div class="hint">탭하거나 Space로 뒤집기${st?(st==='y'?' · 알아요 ✓':' · 복습 필요'):''}</div>`;
+}
+const flip=()=>{flipped=!flipped;renderCard()};
+$('card').onclick=flip;
+$('card').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+const cmove=d=>{const n=cpool().length;if(!n)return;cpos=(cpos+d+n)%n;flipped=false;renderCard()};
+$('c-prev').onclick=()=>cmove(-1);$('c-next').onclick=()=>cmove(1);
+const cmark=v=>{const c=cpool()[cpos];if(!c)return;S.cards[c.key]=v;save();flipped=false;if(cardMode==='weak'&&v==='y')renderCard();else cmove(1)};
+$('c-yes').onclick=()=>cmark('y');$('c-no').onclick=()=>cmark('n');
+$('c-all').onclick=()=>{cardMode='all';cpos=0;flipped=false;renderCard()};
+$('c-weak').onclick=()=>{cardMode='weak';cpos=0;flipped=false;renderCard()};
+$('c-shuf').onclick=()=>{cardOrder=shuffle(cpool().map(c=>c.key));cpos=0;flipped=false;renderCard()};
+
+// 오답노트
+function renderWrong(){
+  const W=allQ().filter(q=>S.res[q.key]&&!S.res[q.key].ok);
+  $('w-retry').disabled=!W.length;
+  $('wlist').innerHTML=W.map(q=>{const ans=q.type==='tf'?(q.a?'O':'X'):q.type==='mc'?`${q.a+1}번 ${q.choices[q.a]}`:q.a;
+    return `<div class="item"><div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · Ch.${esc(q.ch)}</span><span>${esc(q.ref||'')}</span></div><div class="qt" style="margin:0">${esc(q.q)}</div><div class="a"><b>정답</b> ${esc(ans)}${q.exp?'\n'+esc(q.exp):''}</div></div>`}).join('')||'<div class="empty">아직 틀린 문제가 없어요</div>';
+}
+$('w-retry').onclick=()=>{onlyWrong=true;ftype='all';order=null;pos=0;show('quiz');renderAll()};
+
+function show(v){for(const k of ['quiz','card','wrong']){$('v-'+k).hidden=k!==v;$('t-'+k).classList.toggle('on',k===v)}}
+for(const k of ['quiz','card','wrong'])$('t-'+k).onclick=()=>{show(k);renderAll()};
+document.addEventListener('keydown',e=>{if(!$('v-card').hidden&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')cmove(1);if(e.key==='ArrowLeft')cmove(-1)}});
+function renderAll(){renderChips();renderQuiz();renderCard();renderWrong()}
+renderAll();
+}
+</script>
+</body>
+</html>
