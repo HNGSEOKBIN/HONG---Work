@@ -30,8 +30,10 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:14px 0}
-.tabs button{font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+[hidden]{display:none!important}
+.tabs button{font-weight:700;padding:0 6px;white-space:nowrap}
+@media(max-width:600px){.tabs button{font-size:15px}}
 .sub{font-size:14px;color:var(--mute);margin:4px 0 8px}
 .chips button{min-height:38px;padding:0 12px;font-size:14px}
 .omr{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}
@@ -69,6 +71,14 @@ textarea{min-height:110px;resize:vertical}
 .list{display:grid;gap:10px}
 .item{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
 .item .a{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);white-space:pre-line}
+.xbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.timer{font-family:"Gothic A1";font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+.timer.over{color:var(--red)}
+.omr button.sel{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 14px}
+.res div{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.res b{display:block;font-family:"Gothic A1";font-size:22px}
+.big{font-family:"Gothic A1";font-weight:800;font-size:clamp(40px,8vw,64px);line-height:1;color:var(--red)}
 .empty{color:var(--mute);text-align:center;padding:40px 10px}
 @media(max-width:600px){.qt{font-size:17px}.omr button{width:30px;height:30px;min-height:30px}}
 </style>
@@ -92,6 +102,7 @@ textarea{min-height:110px;resize:vertical}
   <button id="t-quiz" class="on">문제풀이</button>
   <button id="t-card">플래시카드</button>
   <button id="t-wrong">오답노트</button>
+  <button id="t-exam">모의고사</button>
 </div>
 
 <section id="v-quiz">
@@ -109,6 +120,20 @@ textarea{min-height:110px;resize:vertical}
   <div class="score" id="c-score"></div>
 </section>
 
+<section id="v-exam" hidden>
+  <div id="x-intro" class="sheet">
+    <h2 style="font-size:28px">기말 모의고사</h2>
+    <p>Ch.7–11 전체에서 무작위로 <b>40문항</b> (단원별 O/X 2 · 객관식 3 · 단답형 1 · 서술 1 + 단원 통합 5). 제한시간 60분.<br>풀이 중에는 정답이 안 보이고, 제출하면 한꺼번에 채점돼요. 틀린 문제는 오답노트에도 들어가요.</p>
+    <div class="row"><button class="pri" id="x-new">새 모의고사 시작</button><button id="x-resume" hidden>이어서 풀기</button></div>
+  </div>
+  <div id="x-run" hidden>
+    <div class="xbar"><span class="timer" id="x-timer">60:00</span><span class="sub" id="x-count"></span><span class="row"><button id="x-submit" class="pri">제출하고 채점</button><button id="x-quit">처음으로</button></span></div>
+    <div id="x-result"></div>
+    <div class="omr" id="x-omr" aria-label="모의고사 문항"></div>
+    <div class="sheet" id="x-sheet"></div>
+  </div>
+</section>
+
 <section id="v-wrong" hidden>
   <div class="row" style="margin-bottom:12px"><button id="w-retry" class="pri">틀린 문제만 다시 풀기</button></div>
   <div class="list" id="wlist"></div>
@@ -117,8 +142,10 @@ textarea{min-height:110px;resize:vertical}
 
 <script src="data/ch07.js"></script>
 <script src="data/ch08.js"></script>
+<script src="data/ch09.js"></script>
 <script src="data/ch10.js"></script>
 <script src="data/ch11.js"></script>
+<script src="data/mix.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -185,7 +212,7 @@ function renderQuiz(){
       fb=`<div class="fb ${r.ok?'ok':'no'}"><strong>${r.ok?'정답':'오답'}</strong>${'정답: '+esc(ans)}${q.exp?'\n'+esc(q.exp):''}<div class="ref">강의안 ${esc(q.ref||'')}</div>${(q.type==='sa'||q.type==='etc')?`<div class="row" style="margin-top:10px"><button data-self="${r.ok?0:1}">${r.ok?'틀린 걸로 바꾸기':'맞은 걸로 인정'}</button></div>`:''}</div>`;
     }
   }
-  $('sheet').innerHTML=`<div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · Ch.${esc(q.ch)}</span><span>${pos+1} / ${P.length}</span></div>
+  $('sheet').innerHTML=`<div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · ${q.ch==='종합'?'종합':'Ch.'+esc(q.ch)}</span><span>${pos+1} / ${P.length}</span></div>
   <p class="qt">${esc(q.q)}</p>${body}${q.type==='mc'&&!r?'<div class="row" style="margin-top:10px"><button class="pri" id="chk">채점</button></div>':''}${fb}
   <div class="nav"><button id="prev" ${pos?'':'disabled'}>← 이전</button><button id="next" ${pos<P.length-1?'':'disabled'}>다음 →</button></div>`;
   const a=$('ans');if(a&&!r&&q.type==='sa')a.focus({preventScroll:true});
@@ -225,7 +252,7 @@ function renderCard(){
   const el=$('card');el.classList.toggle('flipped',flipped);
   if(!c){el.innerHTML='<div class="empty">모르는 카드가 없어요. 전부 외웠어요!</div>';return}
   const st=S.cards[c.key];
-  el.innerHTML=flipped?`<div class="back">${esc(c.b)}</div><div class="hint">탭하면 앞면 · Ch.${esc(c.ch)}</div>`:`<div class="face">${esc(c.f)}</div><div class="hint">탭하거나 Space로 뒤집기${st?(st==='y'?' · 알아요 ✓':' · 복습 필요'):''}</div>`;
+  el.innerHTML=flipped?`<div class="back">${esc(c.b)}</div><div class="hint">탭하면 앞면 · ${c.ch==='종합'?'종합':'Ch.'+esc(c.ch)}</div>`:`<div class="face">${esc(c.f)}</div><div class="hint">탭하거나 Space로 뒤집기${st?(st==='y'?' · 알아요 ✓':' · 복습 필요'):''}</div>`;
 }
 const flip=()=>{flipped=!flipped;renderCard()};
 $('card').onclick=flip;
@@ -243,14 +270,94 @@ function renderWrong(){
   const W=allQ().filter(q=>S.res[q.key]&&!S.res[q.key].ok);
   $('w-retry').disabled=!W.length;
   $('wlist').innerHTML=W.map(q=>{const ans=q.type==='tf'?(q.a?'O':'X'):q.type==='mc'?`${q.a+1}번 ${q.choices[q.a]}`:q.a;
-    return `<div class="item"><div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · Ch.${esc(q.ch)}</span><span>${esc(q.ref||'')}</span></div><div class="qt" style="margin:0">${esc(q.q)}</div><div class="a"><b>정답</b> ${esc(ans)}${q.exp?'\n'+esc(q.exp):''}</div></div>`}).join('')||'<div class="empty">아직 틀린 문제가 없어요</div>';
+    return `<div class="item"><div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · ${q.ch==='종합'?'종합':'Ch.'+esc(q.ch)}</span><span>${esc(q.ref||'')}</span></div><div class="qt" style="margin:0">${esc(q.q)}</div><div class="a"><b>정답</b> ${esc(ans)}${q.exp?'\n'+esc(q.exp):''}</div></div>`}).join('')||'<div class="empty">아직 틀린 문제가 없어요</div>';
 }
 $('w-retry').onclick=()=>{onlyWrong=true;ftype='all';order=null;pos=0;show('quiz');renderAll()};
 
-function show(v){for(const k of ['quiz','card','wrong']){$('v-'+k).hidden=k!==v;$('t-'+k).classList.toggle('on',k===v)}}
-for(const k of ['quiz','card','wrong'])$('t-'+k).onclick=()=>{show(k);renderAll()};
+// 모의고사
+const QALL=()=>CH.flatMap(c=>c.questions.map((q,i)=>({...q,key:c.id+'-'+i,ch:c.id})));
+let xpos=0,xtick=null,xarm=false;
+function xbuild(){
+  const all=QALL(),pick=[];
+  const take=(arr,n)=>shuffle(arr).slice(0,n);
+  for(const c of CH){const qs=all.filter(q=>q.ch===c.id);
+    if(c.id==='종합')pick.push(...take(qs,5));
+    else for(const [t,n] of [['tf',2],['mc',3],['sa',1],['etc',1]])pick.push(...take(qs.filter(q=>q.type===t),n));}
+  const ord={tf:0,mc:1,sa:2,etc:3};
+  const grouped=[0,1,2,3].flatMap(o=>shuffle(pick.filter(q=>ord[q.type]===o)));
+  S.exam={keys:grouped.map(q=>q.key),ans:{},res:{},start:Date.now(),submitted:false};save();xpos=0;
+}
+const XQ=()=>{const m=new Map(QALL().map(q=>[q.key,q]));return (S.exam?S.exam.keys:[]).map(k=>m.get(k)).filter(Boolean)};
+const ansTxt=q=>q.type==='tf'?(q.a?'O':'X'):q.type==='mc'?`${q.a+1}번 ${q.choices[q.a]}`:q.a;
+const chName=c=>c==='종합'?'종합':'Ch.'+c;
+function xtime(){const E=S.exam;if(!E)return;const el=$('x-timer');
+  if(E.submitted){el.textContent='제출 완료';el.classList.remove('over');return}
+  const left=Math.round((E.start+3600e3-Date.now())/1e3),a=Math.abs(left);
+  el.textContent=(left<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');el.classList.toggle('over',left<0);}
+const filled=(E,x)=>E.ans[x.key]!==undefined&&E.ans[x.key]!=='';
+function renderExam(){
+  const E=S.exam,running=E&&E.keys&&E.keys.length;
+  $('x-resume').hidden=!running;$('x-resume').textContent=running&&E.submitted?'지난 결과 보기':'이어서 풀기';
+  if(!$('x-run').hidden&&!running){$('x-run').hidden=true;$('x-intro').hidden=false}
+  if($('x-run').hidden)return;
+  const Q=XQ();if(xpos>=Q.length)xpos=Q.length-1;const q=Q[xpos],sub=E.submitted;
+  xtime();
+  $('x-count').textContent=sub?'':`답한 문항 ${Q.filter(x=>filled(E,x)).length} / ${Q.length}`;
+  $('x-submit').hidden=sub;
+  $('x-omr').innerHTML=Q.map((x,i)=>{const r=E.res[x.key];const c=sub?(r?(r.ok?'ok':'no'):''):(filled(E,x)?'sel':'');return `<button data-i="${i}" class="${c} ${i===xpos?'cur':''}" aria-label="${i+1}번">${i+1}</button>`}).join('');
+  if(sub){
+    const g=Q.filter(x=>E.res[x.key]),ok=g.filter(x=>E.res[x.key].ok).length,pend=Q.length-g.length;
+    const by=k=>{const m={};for(const x of Q){const v=k(x);m[v]=m[v]||[0,0];if(E.res[x.key]){m[v][1]++;if(E.res[x.key].ok)m[v][0]++}}return m};
+    const cell=(l,[o,n])=>`<div>${esc(l)}<b>${n?Math.round(o/n*100):0}%</b><span class="sub">${o} / ${n}</span></div>`;
+    $('x-result').innerHTML=`<div class="sheet" style="margin-bottom:14px"><div class="xbar" style="margin:0"><div><div class="big">${Math.round(ok/Q.length*100)}점</div><div class="sub">${ok} / ${Q.length} 정답${pend?` · 서술형 ${pend}문항은 모범답안을 보고 직접 채점하세요`:''}</div></div><button id="x-again" class="pri">새 모의고사</button></div></div>
+    <div class="sub">단원별</div><div class="res">${Object.entries(by(x=>x.ch)).map(([k,v])=>cell(chName(k),v)).join('')}</div>
+    <div class="sub">유형별</div><div class="res">${Object.entries(by(x=>TNAME[x.type])).map(([k,v])=>cell(k,v)).join('')}</div>`;
+  }else $('x-result').innerHTML='';
+  const a=E.ans[q.key],r=E.res[q.key];
+  let body='';
+  if(q.type==='tf')body=`<div class="opts tf">${[true,false].map(v=>{let c='';if(sub){if(v===q.a)c='right';else if(a===v)c='wrong'}else if(a===v)c='sel';return `<button data-tf="${v}" class="${c}" ${sub?'disabled':''}>${v?'O':'X'}</button>`}).join('')}</div>`;
+  else if(q.type==='mc')body=`<div class="opts">${q.choices.map((c,i)=>{let k='';if(sub){if(i===q.a)k='right';else if(a===i)k='wrong'}else if(a===i)k='sel';return `<button data-mc="${i}" class="${k}" ${sub?'disabled':''}><span class="n">${i+1}</span><span>${esc(c)}</span></button>`}).join('')}</div>`;
+  else if(q.type==='sa')body=`<input type="text" id="x-ans" placeholder="답을 입력하세요" value="${esc(a||'')}" ${sub?'disabled':''} autocomplete="off">`;
+  else body=`<textarea id="x-ans" placeholder="답안을 작성하세요" ${sub?'disabled':''}>${esc(a||'')}</textarea>`;
+  let fb='';
+  if(sub){
+    if(r)fb=`<div class="fb ${r.ok?'ok':'no'}"><strong>${r.ok?'정답':'오답'}</strong>정답: ${esc(ansTxt(q))}${q.exp?'\n'+esc(q.exp):''}<div class="ref">강의안 ${esc(q.ref||'')}</div>${q.type==='sa'||q.type==='etc'?`<div class="row" style="margin-top:10px"><button data-xself="${r.ok?0:1}">${r.ok?'틀린 걸로 바꾸기':'맞은 걸로 인정'}</button></div>`:''}</div>`;
+    else fb=`<div class="fb ok"><strong>모범답안</strong>${esc(ansTxt(q))}<div class="ref">강의안 ${esc(q.ref||'')}</div><div class="row" style="margin-top:10px"><button data-xself="1" class="pri">맞혔어요</button><button data-xself="0">틀렸어요</button></div></div>`;
+  }
+  $('x-sheet').innerHTML=`<div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · ${esc(chName(q.ch))}</span><span>${xpos+1} / ${Q.length}</span></div><p class="qt">${esc(q.q)}</p>${body}${fb}
+  <div class="nav"><button id="x-prev" ${xpos?'':'disabled'}>← 이전</button><button id="x-next" ${xpos<Q.length-1?'':'disabled'}>다음 →</button></div>`;
+}
+function xopen(){$('x-intro').hidden=true;$('x-run').hidden=false;clearInterval(xtick);xtick=setInterval(xtime,1000);renderExam()}
+$('x-new').onclick=()=>{xbuild();xopen()};
+$('x-resume').onclick=xopen;
+$('x-quit').onclick=()=>{clearInterval(xtick);$('x-run').hidden=true;$('x-intro').hidden=false;renderExam()};
+$('x-omr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xpos=+b.dataset.i;renderExam()});
+$('x-sheet').addEventListener('input',e=>{if(e.target.id!=='x-ans'||S.exam.submitted)return;const Q=XQ();S.exam.ans[Q[xpos].key]=e.target.value;save();
+  $('x-count').textContent=`답한 문항 ${Q.filter(x=>filled(S.exam,x)).length} / ${Q.length}`;
+  const o=$('x-omr').children[xpos];if(o)o.classList.toggle('sel',e.target.value!=='')});
+$('x-sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const E=S.exam,q=XQ()[xpos];
+  if(b.id==='x-prev'){xpos--;return renderExam()}
+  if(b.id==='x-next'){xpos++;return renderExam()}
+  if(b.dataset.xself!==undefined){const ok=b.dataset.xself==='1',g=E.ans[q.key]??'';E.res[q.key]={given:g,ok};S.res[q.key]={given:g,ok};save();return renderExam()}
+  if(E.submitted)return;
+  if(b.dataset.tf!==undefined){E.ans[q.key]=b.dataset.tf==='true';save();return renderExam()}
+  if(b.dataset.mc!==undefined){E.ans[q.key]=+b.dataset.mc;save();return renderExam()}
+});
+$('x-result').addEventListener('click',e=>{if(e.target.id==='x-again'){xbuild();xopen()}});
+$('x-submit').onclick=()=>{const b=$('x-submit'),Q=XQ(),E=S.exam;
+  const left=Q.filter(x=>!filled(E,x)).length;
+  if(!xarm){xarm=true;b.textContent=left?`${left}문항 안 풀었어요. 그래도 제출`:'정말 제출할까요?';setTimeout(()=>{xarm=false;b.textContent='제출하고 채점'},4000);return}
+  xarm=false;b.textContent='제출하고 채점';
+  for(const q of Q){if(q.type==='etc')continue;const a=E.ans[q.key];
+    const ok=q.type==='sa'?gradeSA(q,a||''):a===q.a;E.res[q.key]={given:a??'',ok};if(filled(E,q))S.res[q.key]={given:a,ok}}
+  E.submitted=true;save();xpos=0;renderExam();window.scrollTo({top:0,behavior:'smooth'})};
+
+function show(v){for(const k of ['quiz','card','wrong','exam']){$('v-'+k).hidden=k!==v;$('t-'+k).classList.toggle('on',k===v)}
+  const ex=v==='exam';$('chaps').hidden=ex;$('chaps').previousElementSibling.hidden=ex;
+  clearInterval(xtick);if(ex&&!$('x-run').hidden)xtick=setInterval(xtime,1000)}
+for(const k of ['quiz','card','wrong','exam'])$('t-'+k).onclick=()=>{show(k);renderAll()};
 document.addEventListener('keydown',e=>{if(!$('v-card').hidden&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')cmove(1);if(e.key==='ArrowLeft')cmove(-1)}});
-function renderAll(){renderChips();renderQuiz();renderCard();renderWrong()}
+function renderAll(){renderChips();renderQuiz();renderCard();renderWrong();renderExam()}
 renderAll();
 }
 </script>
