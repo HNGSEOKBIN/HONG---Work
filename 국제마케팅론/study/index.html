@@ -137,7 +137,8 @@ textarea{min-height:110px;resize:vertical}
 </section>
 
 <section id="v-wrong" hidden>
-  <div class="row" style="margin-bottom:12px"><button id="w-retry" class="pri">틀린 문제만 다시 풀기</button></div>
+  <div class="row" style="margin-bottom:12px"><button id="w-retry" class="pri">틀린 문제만 다시 풀기</button><button id="w-copy">틀린 문제 목록 복사</button></div>
+  <p class="sub" id="w-msg" hidden>복사됐어요. Claude 대화창에 붙여넣으면 관련 강의안 내용을 정리해 드려요.</p><textarea id="w-txt" hidden readonly style="min-height:160px;margin-bottom:12px"></textarea>
   <div class="list" id="wlist"></div>
 </section>
 </div>
@@ -272,10 +273,16 @@ $('c-shuf').onclick=()=>{cardOrder=shuffle(cpool().map(c=>c.key));cpos=0;flipped
 // 오답노트
 function renderWrong(){
   const W=allQ().filter(q=>S.res[q.key]&&!S.res[q.key].ok);
-  $('w-retry').disabled=!W.length;
+  $('w-retry').disabled=!W.length;$('w-copy').disabled=!W.length;
   $('wlist').innerHTML=W.map(q=>{const ans=q.type==='tf'?(q.a?'O':'X'):q.type==='mc'?`${q.a+1}번 ${q.choices[q.a]}`:q.a;
     return `<div class="item"><div class="qh"><span><span class="tag">${TNAME[q.type]}</span> · ${q.ch==='종합'?'종합':'Ch.'+esc(q.ch)}</span><span>${esc(q.ref||'')}</span></div><div class="qt" style="margin:0">${esc(q.q)}</div><div class="a"><b>정답</b> ${esc(ans)}${q.exp?'\n'+esc(q.exp):''}</div></div>`}).join('')||'<div class="empty">아직 틀린 문제가 없어요</div>';
 }
+$('w-copy').onclick=async()=>{
+  const W=allQ().filter(q=>S.res[q.key]&&!S.res[q.key].ok);
+  const t='[국제마케팅론 틀린 문제 '+W.length+'개]\n'+W.map((q,i)=>{const ans=q.type==='tf'?(q.a?'O':'X'):q.type==='mc'?`${q.a+1}번 ${q.choices[q.a]}`:q.a;const g=S.res[q.key].given;const my=g===''||g==null?'(무응답)':q.type==='tf'?(g?'O':'X'):q.type==='mc'?`${g+1}번`:g;
+    return `${i+1}. [Ch.${q.ch} ${q.ref||''}] ${q.q.replace(/\n/g,' ')}\n   내 답: ${String(my).replace(/\n/g,' ')} / 정답: ${String(ans).replace(/\n/g,' ')}`}).join('\n');
+  try{await navigator.clipboard.writeText(t);$('w-msg').hidden=false;$('w-txt').hidden=true}
+  catch(e){$('w-txt').hidden=false;$('w-txt').value=t;$('w-txt').select();$('w-msg').hidden=true}};
 $('w-retry').onclick=()=>{onlyWrong=true;ftype='all';order=null;pos=0;show('quiz');renderAll()};
 
 // 모의고사
