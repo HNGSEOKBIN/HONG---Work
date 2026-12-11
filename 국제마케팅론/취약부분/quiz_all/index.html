@@ -57,6 +57,8 @@ button:disabled{opacity:.45;cursor:default}
 .trap{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:1px 8px}
 figure{margin:14px 0 0}figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
 figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.sa{display:flex;gap:8px}.sa input{flex:1;font:inherit;font-size:17px;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.sa input:focus{outline:3px solid var(--red);outline-offset:1px}
+.own{margin-top:10px;width:100%;font-size:14px;min-height:40px}
 .nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
 .end{text-align:center;padding:28px 10px}
 .big{font-family:"Gothic A1";font-weight:800;font-size:clamp(48px,10vw,72px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
@@ -71,7 +73,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 <div class="wrap">
 <header>
   <h1>Ch.07–11 혼합 실전 문제</h1>
-  <p class="sub">시험범위 다섯 단원을 섞은 55문항이에요. 사진으로 준 문제처럼 O/X와 4지선다로만 나와요. 풀면 근거가 되는 강의안 슬라이드가 바로 아래 보여요.</p>
+  <p class="sub">시험범위 다섯 단원을 섞은 71문항이에요. 사진 문제 스타일의 O/X·4지선다에 단답형 16문항을 더했어요. 단답형은 띄어쓰기·괄호·영문 표기를 무시하고 채점하고, 표현이 달라 오답 처리되면 '정답 인정'을 누르면 돼요. 풀면 근거가 되는 강의안 슬라이드가 바로 아래 보여요.</p>
 </header>
 <div class="bars" id="bars"></div>
 <div class="chips" id="chips"></div>
@@ -140,6 +142,23 @@ const Q=[
  {ch:11,t:"mc",s:22,q:"회색시장의 문제점이 아닌 것은?",c:["독점권의 훼손","무임승차 문제","유통망과의 관계 손상","제품 공급 부족의 해소"],a:3,e:"문제점: 독점권 훼손 / 무임승차 / 유통망 관계 손상 / 가격 정책 손상 / 명성·법적 책임."},
  {ch:11,t:"tf",s:25,q:"제조업체가 도매상·소매상과 공모해 특정 소매가격을 유지하는 것은 수평적 가격 담합이다.",a:false,e:"수직적 가격 담합. 수평적 = 같은 업계 경쟁업체끼리.",trap:"개념 바꿔치기"},
  {ch:11,t:"tf",s:27,q:"원가에 기반한 이전가격 결정은 자회사 세금 부담 때문에 가급적 낮은 가격 책정을 목적으로 한다.",a:true,e:"시장 기반 / 원가 기반 / 협상 기반(시장 가격이 자주 변할 때)."}
+,
+ {ch:7,t:"sa",s:8,q:"소득 세분화 시 국가 간 생활수준을 실질적으로 비교하기 위해 사용하라고 한 지표는?",a:"구매력평가(PPP)",acc:["구매력평가","PPP","구매력평가지수","구매력평가설"],e:"빅맥 지수가 대표적인 구매력평가 지수."},
+ {ch:7,t:"sa",s:17,q:"회사 이윤이나 소득의 80%가 20%의 사람들에 의해 형성된다고 보는 불균형의 법칙은?",a:"파레토 법칙",acc:["파레토","파레토의 법칙","Pareto's law","pareto"],e:"행동학적 세분화에서 참고."},
+ {ch:7,t:"sa",s:38,q:"전 세계적으로 통일된 이미지를 심어주는 포지셔닝 전략을 영문 약자로 쓰면?",a:"GCCP",acc:["글로벌 소비자 문화 포지셔닝","global consumer culture positioning"],e:"하이테크·하이터치 제품에 효과적. FCCP(외국), LCCP(지역)와 구분."},
+ {ch:8,t:"sa",s:12,q:"상품가격의 백분율로 표시되며, 수입 제품의 가치에 비례해 부과되는 관세는?",a:"종가세",acc:["ad valorem duty","ad valorem"],e:"단위당 부과는 종량세, 둘을 함께 쓰면 복합관세."},
+ {ch:8,t:"sa",s:13,q:"수출국에서 지급한 보조금을 상쇄하기 위해 수입국에서 추가로 부과하는 관세는?",a:"상계관세",acc:["CVD","countervailing duty"],e:"덤핑마진만큼 부과하는 건 반덤핑관세."},
+ {ch:8,t:"sa",s:18,q:"아웃소싱될 작업이 다른 국가로 이동하는 경우를 무엇이라 하는가?",a:"오프쇼어링",acc:["offshoring","글로벌 아웃소싱"],e:"≒ 글로벌 아웃소싱."},
+ {ch:9,t:"sa",s:5,q:"라이선스 사용자가 자신의 개발상품을 라이선스 제공자와 공유해야 한다는 협약은?",a:"교차라이선싱",acc:["cross-licensing","크로스라이선싱","교차 라이선스"],e:"경쟁자 육성이라는 라이선싱 단점에 대한 교훈."},
+ {ch:9,t:"sa",s:25,q:"제3자가 개발한 기술이나 연구성과를 인정하지 않는 성향(신드롬)은?",a:"NIH 신드롬",acc:["NIH","not-invented-here","not invented here","NIH증후군"],e:"아시아 기업과 제휴할 때 서구 경영자가 극복해야 할 것."},
+ {ch:9,t:"sa",s:26,q:"자본·상품·부품시장 등에 존재하는 일본의 기업 그룹 형태 협력전략(系列)은?",a:"게이레츠",acc:["케이레츠","keiretsu","계열"],e:"수평적(빅6) / 수직적(제조-공급업체). 한국은 재벌."},
+ {ch:10,t:"sa",s:9,q:"브랜드 마케팅에 투자한 결과가 제품에 더해져 생기는 가치는?",a:"브랜드 자산",acc:["brand equity","브랜드 에쿼티"],e:"버핏: 경제적 성 주위의 해자(moat)."},
+ {ch:10,t:"sa",s:17,q:"기존에 확립된 브랜드 이름을 새 시장·신제품에 사용해, 기존 브랜드가 '우산' 역할을 하는 전략은?",a:"브랜드 확장",acc:["brand extension"],e:"결합(계층적) 브랜딩, 공동 브랜딩과 구분."},
+ {ch:10,t:"sa",s:21,q:"특정 국가에 대한 인식과 태도가 그 나라에서 생산되는 브랜드와 제품에까지 확장되는 것은?",a:"원산지 효과",acc:["국가원산지 효과","country-of-origin effect","원산지효과","국가원산지효과"],e:"긍정적일 수도 부정적일 수도 있고, 시간에 따라 변해요."},
+ {ch:11,t:"sa",s:9,q:"축적생산량이 두 배로 늘 때마다 단위당 비용이 일정비율로 떨어지는 것은?",a:"경험곡선",acc:["learning curve","학습곡선"],e:"시장침투가격에서 이용."},
+ {ch:11,t:"sa",s:22,q:"비공식적 판매자에 의해 한 나라에서 다른 나라로 수출되어 판매되는 정식 제품은?",a:"회색시장 상품",acc:["회색시장","병행수입품","병행 수입품","gray market","grey market"],e:"공급 부족, 스키밍 가격, 큰 이윤일 때 활발."},
+ {ch:11,t:"sa",s:23,q:"수출하는 제품을 수입국의 정상적인 시장 가격보다 낮게 판매하는 행위는?",a:"덤핑",acc:["dumping"],e:"미국은 가격 차이와 산업 피해가 모두 입증되어야 함."},
+ {ch:11,t:"sa",s:26,q:"본사와 해외자회사 간, 또는 해외자회사 간 거래에 책정되는 가격은?",a:"이전가격",acc:["국제이전가격","transfer pricing","transfer price"],e:"세율 낮은 나라로 이익 이동 → 각국 정부가 감시."}
 ];
 const KEY='mix0711-v1',CH=[7,8,9,10,11];
 let st={R:{},seed:null,f:0};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -153,7 +172,11 @@ let base=shuffled(st.seed),order=[],pos=0,done=false,retry=null;
 const R=()=>st.R;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ans=q=>q.t==='tf'?(q.a?'참':'거짓'):`${q.a+1}번 ${q.c[q.a]}`;
+const ans=q=>q.t==='tf'?(q.a?'참':'거짓'):q.t==='sa'?q.a:`${q.a+1}번 ${q.c[q.a]}`;
+const norm=x=>String(x).toLowerCase().replace(/[\s()\[\]·'’\-_.,]/g,'');
+const keys=q=>[q.a,q.a.replace(/\(.*?\)/g,''),...(q.acc||[])].map(norm);
+const gradeSA=(q,g)=>{const n=norm(g);return !!n&&keys(q).includes(n)};
+const TYPE={tf:'O/X',mc:'객관식',sa:'단답형'};
 const pad=n=>String(n).padStart(2,'0');
 function build(){order=retry||base.filter(i=>!st.f||Q[i].ch===st.f);if(pos>=order.length)pos=0}
 function bars(){
@@ -166,12 +189,14 @@ function render(){
   $('dots').innerHTML=order.map((qi,i)=>{const r=R()[qi];return `<button data-i="${i}" class="${r?(r.ok?'ok':'no'):''} ${!done&&i===pos?'cur':''}" aria-label="${i+1}번">${i+1}</button>`}).join('');
   if(done)return renderEnd();
   const qi=order[pos],q=Q[qi],r=R()[qi];
-  const opts=q.t==='tf'
+  const opts=q.t==='sa'
+    ?`<form class="sa" id="saf"><input id="sai" type="text" autocomplete="off" placeholder="답을 입력하세요" aria-label="답 입력" ${r?`value="${esc(r.g)}" disabled`:''}><button class="pri" ${r?'disabled':''}>제출</button></form>${r&&!r.ok&&!r.own?'<button id="own" class="own">내 답도 맞아요 (정답 인정)</button>':''}`
+    :q.t==='tf'
     ?`<div class="opts tf">${[true,false].map(v=>{let c='';if(r){if(v===q.a)c='right';else if(r.g===v)c='wrong'}return `<button data-v="${v}" class="${c}" ${r?'disabled':''}>${v?'참':'거짓'}</button>`}).join('')}</div>`
     :`<div class="opts">${q.c.map((c,i)=>{let k='';if(r){if(i===q.a)k='right';else if(r.g===i)k='wrong'}return `<button data-v="${i}" class="${k}" ${r?'disabled':''}><span class="n">${i+1}</span><span>${esc(c)}</span></button>`}).join('')}</div>`;
-  const fb=r?`<div class="fb ${r.ok?'ok':'no'}"><strong>${r.ok?'정답':'오답'}</strong>정답: ${esc(ans(q))}<br>${esc(q.e)}${q.trap?`<br><span class="trap">함정: ${esc(q.trap)}</span>`:''}</div>
+  const fb=r?`<div class="fb ${r.ok?'ok':'no'}"><strong>${r.ok?(r.own?'정답 (인정)':'정답'):'오답'}</strong>${q.t==='sa'?`내 답: ${esc(r.g)}<br>`:''}정답: ${esc(ans(q))}<br>${esc(q.e)}${q.trap?`<br><span class="trap">함정: ${esc(q.trap)}</span>`:''}</div>
     <figure><img src="slides/c${pad(q.ch)}-s${pad(q.s)}.jpg" alt="강의안 Ch.${pad(q.ch)} 슬라이드 ${q.s}" loading="lazy"><figcaption>근거: 강의안 Ch.${pad(q.ch)} 슬라이드 ${q.s}</figcaption></figure>`:'';
-  $('card').innerHTML=`<div class="qh"><span><span class="tag">Ch.${pad(q.ch)}</span> · ${q.t==='tf'?'O/X':'객관식'} · 슬라이드 ${q.s}</span><span>${pos+1} / ${order.length}</span></div>
+  $('card').innerHTML=`<div class="qh"><span><span class="tag">Ch.${pad(q.ch)}</span> · ${TYPE[q.t]} · 슬라이드 ${q.s}</span><span>${pos+1} / ${order.length}</span></div>
   <p class="qt">${esc(q.q)}</p>${opts}${fb}
   <div class="nav"><button id="prev" ${pos?'':'disabled'}>← 이전</button>${pos<order.length-1?'<button id="next" class="'+(r?'pri':'')+'">다음 →</button>':'<button id="fin" class="pri">결과 보기</button>'}</div>`;
 }
@@ -183,6 +208,7 @@ function renderEnd(){
   ${wrong.length?`<div class="list">${wrong.map(i=>`<div><b>Ch.${pad(Q[i].ch)} 슬라이드 ${Q[i].s}</b> · ${esc(Q[i].q)}<br>정답: ${esc(ans(Q[i]))}</div>`).join('')}</div>`:''}</div>`;
 }
 $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='own'){const qi=order[pos];st.R[qi].ok=true;st.R[qi].own=true;save();return render()}
   if(b.id==='prev'){pos--;return render()}
   if(b.id==='next'){pos++;return render()}
   if(b.id==='fin'){done=true;return render()}
@@ -190,6 +216,7 @@ $('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(b.id==='retry'){retry=order.filter(i=>R()[i]&&!R()[i].ok);retry.forEach(i=>delete st.R[i]);save();pos=0;done=false;build();return render()}
   if(b.dataset.v!==undefined){const qi=order[pos],q=Q[qi];if(R()[qi])return;const g=q.t==='tf'?b.dataset.v==='true':+b.dataset.v;st.R[qi]={g,ok:g===q.a};save();render()}
 });
+$('card').addEventListener('submit',e=>{e.preventDefault();const qi=order[pos],q=Q[qi];if(R()[qi])return;const g=$('sai').value.trim();if(!g){$('sai').focus();return}st.R[qi]={g,ok:gradeSA(q,g)};save();render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f==='r')return;st.f=+b.dataset.f;retry=null;save();pos=0;done=false;build();render()});
 $('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=+b.dataset.i;done=false;render()});
 document.addEventListener('keydown',e=>{if(done||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&pos<order.length-1){pos++;render()}if(e.key==='ArrowLeft'&&pos>0){pos--;render()}});
