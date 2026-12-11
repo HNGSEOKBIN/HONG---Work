@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch.07–11 혼합 실전 문제</title>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 시험 닷새 전, 범위 전체를 섞어 한 번에 점검하는 실전 문제지
+   IDEA: 다섯 단원이 뒤섞여 나오고, 단원별 성적 막대가 쌓여 약점이 드러난다
+   PICTURE: 상단 단원별 막대(정답/시도) + 단원 칩 필터 + 문제 카드, 풀면 근거 슬라이드
+   COLOUR and TYPE: 흰 종이, 먹색, OMR 빨강. Gothic A1 800 + Noto Sans KR
+   LAYOUT: 머리말 → 단원 막대 → 칩 → 진행 점 → 카드. 600px 이하 한 줄 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#141417);--paper:light-dark(#fbf8f6,#1d1d22);--ink:light-dark(#1b1b1f,#ececf0);
+--mute:light-dark(#6b6b74,#9c9ca6);--line:light-dark(#ead9d6,#3a3036);--red:light-dark(#d6332b,#ff6a5f);
+--redbg:light-dark(#fdecea,#3a1f1e);--okbg:light-dark(#eef0f4,#2a2b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Gothic A1","Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 64px}
+header{border-bottom:3px solid var(--red);padding-bottom:16px;margin-bottom:18px}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 0}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.bar{font-size:13px}
+.bar b{display:flex;justify-content:space-between;font-weight:700}
+.bar b span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px;display:flex}
+.track i{display:block;height:100%}.track i.o{background:var(--ink)}.track i.x{background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{min-height:36px;padding:0 14px;border-radius:18px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.dots button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:1.5px solid var(--red);color:var(--red);background:transparent;font-size:11px}
+.dots button.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dots button.no{background:var(--red);color:#fff}
+.dots button.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.qh{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:8px}
+.tag{color:var(--red);font-weight:700}
+.qt{font-size:18px;font-weight:500;margin:0 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.n{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:12px;margin-top:1px}
+.tf{grid-template-columns:1fr 1fr}.tf button{justify-content:center;font-size:20px;font-weight:800;min-height:64px}
+.opts button.right{border-color:var(--ink);background:var(--okbg)}
+.opts button.wrong{border-color:var(--red);background:var(--redbg)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--redbg)}
+.fb strong{display:block;font-family:"Gothic A1";font-size:18px;margin-bottom:4px}
+.fb.no strong{color:var(--red)}
+.trap{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:1px 8px}
+figure{margin:14px 0 0}figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.end{text-align:center;padding:28px 10px}
+.big{font-family:"Gothic A1";font-weight:800;font-size:clamp(48px,10vw,72px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.list{margin-top:20px;text-align:left;display:grid;gap:8px}
+.list div{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.list b{color:var(--red)}
+@media(max-width:600px){.bars{gap:5px}.bar{font-size:11px}.qt{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Ch.07–11 혼합 실전 문제</h1>
+  <p class="sub">시험범위 다섯 단원을 섞은 55문항이에요. 사진으로 준 문제처럼 O/X와 4지선다로만 나와요. 풀면 근거가 되는 강의안 슬라이드가 바로 아래 보여요.</p>
+</header>
+<div class="bars" id="bars"></div>
+<div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div>
+<div class="card" id="card"></div>
+</div>
+<script>
+{
+const Q=[
+ {ch:7,t:"tf",s:2,q:"글로벌 시장 세분화는 세계 시장을 비슷한 요구사항이 있는 공통된 특성을 기준으로 고객 집단 및 고객 국가를 분류하는 것이다.",a:true,e:"글로벌 시장 세분화의 정의 그대로예요."},
+ {ch:7,t:"mc",s:4,q:"강의안의 글로벌 시장 세분화 4가지 유형이 아닌 것은?",c:["인구통계학적","심리학적","행동특성","지리학적"],a:3,e:"4가지 = 인구통계학적 / 심리학적 / 행동특성 / 효용추구. 사진 002번과 같은 유형."},
+ {ch:7,t:"tf",s:7,q:"Triad(북미·유럽·환태평양) 지역은 전 세계 GNI의 2/3를 차지하며, 인구도 세계의 절반 이상을 차지한다.",a:false,e:"GNI는 2/3지만 인구는 12%에 불과해요. 그래서 소득만으로 세분화하면 나머지 88%를 놓칠 수 있어요.",trap:"수치 바꿔치기"},
+ {ch:7,t:"tf",s:8,q:"담배·청량음료·사탕처럼 구매단위당 가격이 낮은 제품은 소득보다 인구가 더 중요한 세분화 변수다.",a:true,e:"소득 세분화의 주의점. 그리고 구매력평가(PPP)를 사용하라."},
+ {ch:7,t:"mc",s:9,q:"2025년 5월 빅맥 지수 기준 원화에 대한 설명으로 옳은 것은?",c:["달러 대비 약 31.8% 과소평가","달러 대비 약 31.8% 과대평가","실제 환율과 거의 같다","달러 대비 약 46.3% 과소평가"],a:0,e:"빅맥지수 환율 949.91원 vs 실제 1,393.43원 → 31.8% 과소평가. 46.3%는 일본."},
+ {ch:7,t:"tf",s:17,q:"행동학적 세분화에서 참고하는 파레토 법칙은 이윤의 80%가 20%의 고객에게서 나온다는 불균형의 법칙이다.",a:true,e:"분류기준: 사용률(자주·중간·가끔·비사용), 사용상태."},
+ {ch:7,t:"tf",s:18,q:"효용적 세분화는 '가치 = 가격 / 효용'이라는 가치 방정식에 초점을 맞춘다.",a:false,e:"가치 = 효용 / 가격. 캠벨 스프(편리성), 페덱스(신속성·경제성·신뢰성).",trap:"반대로 뒤집기"},
+ {ch:7,t:"mc",s:31,q:"집중화된 글로벌 마케팅에 대한 설명으로 옳은 것은?",c:["국가적 폭보다 세계화적 깊이를 추구한다","매스 마케팅을 글로벌 규모로 수행한다","두 개 이상의 세분시장을 다양한 믹스로 공략한다","제품 수정을 최소화하고 집중화된 유통을 쓴다"],a:0,e:"틈새시장(단일 세분시장) 공략. 샤넬, 에스티로더, 빈터할터. ②④ 표준화, ③ 차별화."},
+ {ch:7,t:"tf",s:35,q:"스텔라 아르투아는 벨기에 시장과 글로벌 시장 모두에서 프리미엄 맥주로 포지셔닝했다.",a:false,e:"벨기에에서는 대중맥주, 글로벌에서는 프리미엄('Reassuring expensive'). 같은 제품도 품질·가격 포지셔닝이 달라질 수 있어요.",trap:"일반화"},
+ {ch:7,t:"mc",s:39,q:"GCCP에서 하이터치(high-touch) 제품의 예로 가장 적절한 것은?",c:["화장품, 위스키","휴대전화, PC","홈시어터, 고급 승용차","금융서비스"],a:0,e:"하이터치 = 감성·이미지(화장품·패션·위스키). ②③④는 정보·기능이 중요한 하이테크."},
+ {ch:7,t:"tf",s:42,q:"LCCP(지역 소비자 문화 포지셔닝)는 주로 음식이나 개인·가정용 비내구성 제품 광고에 사용된다.",a:true,e:"브랜드를 현지 소비문화와 연관. 사례: 버드와이저."},
+
+ {ch:8,t:"tf",s:2,q:"수출 판매(export selling)는 제품·가격·판촉까지 국제고객에 맞게 조정하는 개념이다.",a:false,e:"수출 판매는 '유통'에만 관계 있는 개념. 마케팅믹스를 개별적으로 맞추는 건 수출 마케팅.",trap:"개념 바꿔치기"},
+ {ch:8,t:"tf",s:4,q:"조직의 수출 활동 발전과정 마지막 단계에서는 국내외 모든 시장을 동등하게 고려할 가치가 있다고 본다.",a:true,e:"7단계: 글로벌 시장 잠재력을 평가한 뒤 '최고의' 목표시장을 선별. 3단계에서는 2단계를 건너뛸 수 있음."},
+ {ch:8,t:"mc",s:7,q:"정부의 수출지원 정책 중 WTO에서 원칙적으로 금지하는 것은? (예외: 농업)",c:["수출보조금","세제 혜택","수출지원","자유무역지대"],a:0,e:"수출보조금 = 생산자에게 이익이 되는 직간접적 재정지원 → WTO 원칙적 금지."},
+ {ch:8,t:"mc",s:8,q:"비관세장벽에 해당하지 않는 것은?",c:["쿼터","차별적 조달정책","제한적 행정 및 기술규정","종가세"],a:3,e:"종가세는 관세의 한 종류. 비관세장벽 = 쿼터 / 차별적 조달정책 / 제한적 행정·기술규정."},
+ {ch:8,t:"tf",s:8,q:"Buy American Act는 수입 수량을 직접 제한하는 쿼터의 대표적인 사례이다.",a:false,e:"Buy American Act, Fly American Act는 차별적 조달정책(국내기업 구매 요구)의 사례.",trap:"개념 바꿔치기"},
+ {ch:8,t:"tf",s:11,q:"GATT는 특혜관세를 원칙적으로 금지하지만, 선진국이 개도국 기업에 특혜관세를 제공하는 것은 예외로 허용한다.",a:true,e:"3가지 예외: 기존의 역사적 특혜협정 / 경제통합조약의 일부 / 선진국→개도국."},
+ {ch:8,t:"mc",s:12,q:"'한 켤레당 $1.00'처럼 수입 제품의 개별 단위에 부과하는 관세는?",c:["종량세","종가세","복합관세","상계관세"],a:0,e:"종량세 = 단위당. 종가세 = 가치에 비례(%), 요즘 종가세로 전환하는 추세. 복합 = 둘 다."},
+ {ch:8,t:"tf",s:13,q:"상계관세는 덤핑마진과 같은 수준으로 특별 추가되는 수입부과금이다.",a:false,e:"그건 반덤핑관세. 상계관세(CVD)는 수출국 보조금을 상쇄하기 위한 관세.",trap:"개념 바꿔치기"},
+ {ch:8,t:"tf",s:17,q:"독립적 중개인을 이용한 간접 관리는 시장 규모가 작거나 소규모 제조업체인 경우 최선의 방법이다.",a:true,e:"직접 관리 장점: 통제·소통 용이, 시장정보 직접 확보, 현지 맞춤 마케팅믹스."},
+ {ch:8,t:"tf",s:18,q:"오프쇼어링은 아웃소싱될 작업이 다른 국가로 이동하는 경우를 말한다.",a:true,e:"≒ 글로벌 아웃소싱. Make = 독자 수행(100% 소유), Buy = 타 기업에서 구매."},
+ {ch:8,t:"tf",s:25,q:"정치적 위험 수준은 국가의 발전 단계에 비례한다.",a:false,e:"반비례. 정치적 위험이 낮을수록 투자자가 진입해요.",trap:"반대로 뒤집기"},
+
+ {ch:9,t:"mc",s:3,q:"대표적인 라이선싱 자산이 아닌 것은?",c:["특허","기업비밀","브랜드 네임","생산설비"],a:3,e:"특허 / 기업비밀 / 브랜드 네임 / 생산비법. 사진 016번과 같은 유형."},
+ {ch:9,t:"tf",s:5,q:"교차라이선싱은 라이선스 사용자가 자신의 개발상품을 라이선스 제공자와 공유하는 것이다.",a:true,e:"경쟁자 육성이라는 단점에 대한 교훈."},
+ {ch:9,t:"tf",s:5,q:"라이선시는 라이선스된 상품을 현지 취향에 맞게 바꿀 자율권이 거의 없다.",a:false,e:"상당한 자율권이 부여돼요(색상·재질·디자인). 라이선싱의 장점.",trap:"반대로 뒤집기"},
+ {ch:9,t:"tf",s:17,q:"전략적 제휴가 형성되면 참여 기업들은 하나로 통합되어 독립적으로 존재하지 않는다.",a:false,e:"3가지 특징: 독립적으로 존재 / 이익 공유 / 핵심 분야에 지속적 기여.",trap:"반대로 뒤집기"},
+ {ch:9,t:"tf",s:20,q:"글로벌 전략적 파트너십(GSP)의 관계는 수평적이 아닌 수직적 관계로 구성된다.",a:false,e:"'수직적이 아닌 수평적' 관계. 파트너 간 자원의 지속적 이전이 필요.",trap:"반대로 뒤집기"},
+ {ch:9,t:"tf",s:23,q:"전략적 제휴에서 화합은 성공의 가장 중요한 측정방법이다.",a:false,e:"화합은 가장 중요한 측정방법이 아니에요. 조금의 분쟁은 예상해야 해요.",trap:"반대로 뒤집기"},
+ {ch:9,t:"mc",s:24,q:"CPW(Cereal Partners Worldwide)를 만든 두 기업은?",c:["제너럴 밀즈 – 네슬레","켈로그 – 네슬레","제너럴 밀즈 – 켈로그","네슬레 – 유니레버"],a:0,e:"유럽 시리얼 시장 50:50 합작투자. 켈로그는 경쟁자. 네슬레는 유통망은 있지만 시리얼 브랜드가 없었음."},
+ {ch:9,t:"tf",s:25,q:"NIH(not-invented-here) 신드롬은 제3자가 개발한 기술이나 연구성과를 인정하지 않는 성향이다.",a:true,e:"아시아 기업과 제휴할 때 서구 경영자가 극복해야 할 것."},
+ {ch:9,t:"mc",s:27,q:"일본 수평적 게이레츠 '빅6'에 해당하지 않는 것은?",c:["미쓰이","미쓰비시","스미토모","토요타"],a:3,e:"빅6: 미쓰이, 미쓰비시, 스미토모, 푸요, 산와, DKB. 토요타는 수직적 게이레츠 사례."},
+ {ch:9,t:"tf",s:31,q:"세마테크(Sematech)는 미국 반도체 칩 제조 산업을 구제하기 위한 14개 기술기업의 컨소시엄이다.",a:true,e:"관계형 기업(슈퍼제휴, 가상기업)은 전략적 제휴 진화의 다음 단계."},
+ {ch:9,t:"mc",s:35,q:"한 제품으로 세계시장을 공략하는 '고전적인 글로벌 전략'은?",c:["국가 다각화와 시장 집중화","국가와 시장 집중화","국가 집중화와 시장 다각화","국가와 시장 다각화"],a:0,e:"3번 전략. 누적 물량 → 낮은 비용 → 경쟁우위. 1번(국가·시장 집중화)은 대부분 기업의 출발점."},
+
+ {ch:10,t:"tf",s:2,q:"제품 소유에서 연상되는 사회적 지위, A/S, 브랜드 평판은 제품의 유형적 속성이다.",a:false,e:"무형적 속성. 유형적 = 무게, 부피, 재료 등 물리적 측면.",trap:"개념 바꿔치기"},
+ {ch:10,t:"tf",s:3,q:"내구재는 1년 이상 반복해서 사용 가능한 상품이다.",a:true,e:"내구재: 차, 가전, 가구. 비내구재(1년 미만): 음식료, 의약품, 화장품."},
+ {ch:10,t:"mc",s:4,q:"현대자동차의 미국 '10년 10만 마일 보증'은 무엇의 사례인가?",c:["명시적 보증","친환경 포장","라벨링","원산지 효과"],a:0,e:"명시적 보증 = 서면 보증, 긍정적 포지셔닝을 위한 경쟁 도구."},
+ {ch:10,t:"tf",s:6,q:"유럽연합은 유전자 변형 작물(GMO) 성분을 포함하는 모든 식품에 라벨을 요구한다.",a:true,e:"라벨링 규제는 국가별로 달라요."},
+ {ch:10,t:"mc",s:9,q:"브랜드 자산의 효용이 아닌 것은?",c:["높은 충성도","높은 마진","가격 증가에 대한 고객 반응의 탄력성 증가","마케팅 커뮤니케이션 효과 증가"],a:2,e:"가격 '증가'엔 비탄력적, 가격 '하락'엔 탄력적. 방향을 바꾼 함정."},
+ {ch:10,t:"tf",s:12,q:"혼다 '피트'가 유럽에서 'Jazz'로 출시된 것은 국제적 제품·브랜드의 사례이다.",a:true,e:"국제적 = 특정 지역 몇몇 시장. 다임러 스마트 포투, 오펠 코르사도."},
+ {ch:10,t:"mc",s:15,q:"소비자 구매 결정에 영향을 미치는 글로벌 브랜드의 특징이 아닌 것은?",c:["품질 지표","글로벌 신화","사회적 책임","가격 할인"],a:3,e:"품질 지표 / 글로벌 신화(GCCP) / 사회적 책임."},
+ {ch:10,t:"tf",s:16,q:"공동 브랜딩은 결합 브랜딩의 변형으로, 서로 다른 기업·브랜드가 하나의 제품으로 결합되는 전략이다.",a:true,e:"결합(계층적) 브랜딩 사례: 소니 워크맨."},
+ {ch:10,t:"tf",s:23,q:"원산지 효과는 소비자가 제품을 평가할 정보나 능력이 충분할 때 더 강하게 나타난다.",a:false,e:"정보나 능력이 '없을 때' 강해요. 긍정적 브랜드 이미지가 원산지 효과를 상쇄하기도 해요.",trap:"반대로 뒤집기"},
+ {ch:10,t:"tf",s:26,q:"김치냉장고를 미국에서 야채·과일 보관용으로 알린 것은 제품 확장-커뮤니케이션 수정 전략이다.",a:true,e:"전략2: 제품은 같고 충족하는 필요가 다름. 오토바이(레저 vs 이동수단)도."},
+ {ch:10,t:"mc",s:28,q:"중국 오레오를 덜 달고 스틱형으로 바꾸되 커뮤니케이션은 유지한 것은?",c:["전략3: 제품 수정-커뮤니케이션 확장","전략1: 제품-커뮤니케이션 확장","전략2: 제품 확장-커뮤니케이션 수정","전략4: 제품-커뮤니케이션 수정"],a:0,e:"전략1 → 전략3으로 변화. 나이키 중국(제품+광고 모두 수정)은 전략4."},
+
+ {ch:11,t:"tf",s:3,q:"맥주 같은 소비재는 일물일가의 법칙이 적용되는 글로벌 시장 가격의 대표 사례이다.",a:false,e:"글로벌 시장 가격: IC, 석유, 다이아몬드, 항공기. 맥주 등 소비재는 개별국가 시장.",trap:"개념 바꿔치기"},
+ {ch:11,t:"tf",s:6,q:"단순원가가산법은 해외 경험이 많은 수출업자와 글로벌 마케터가 주로 사용한다.",a:false,e:"단순 = 경험 적은 수동적 수출업자. 경험 많은 쪽은 변동(유연) 원가가산법.",trap:"개념 바꿔치기"},
+ {ch:11,t:"mc",s:9,q:"시장침투가격에 대한 설명으로 옳은 것은?",c:["진입 초기 낮은 가격으로 점유율을 확보한 뒤 서서히 올린다","도입기에 혁신 소비자를 대상으로 고가를 책정한다","경쟁자 가격에 맞춰 현재 점유율을 유지한다","고객 지불의사에서 거꾸로 원가를 설계한다"],a:0,e:"경험곡선 이용. ② 스키밍 ③ 시장유지가격 ④ 표적원가."},
+ {ch:11,t:"tf",s:10,q:"스키밍 가격 전략은 제품 수명주기의 도입기에 적합하다.",a:true,e:"제품개발비용 빠른 회수, 소비재 전자제품산업에서 지속 사용."},
+ {ch:11,t:"mc",s:12,q:"르노 로건처럼 고객의 지불의사에서 출발해 거꾸로 원가를 맞추는 방법은?",c:["표적원가 가격결정법","원가가산법","경쟁가격결정법","시장유지가격"],a:0,e:"비용 대비 설계(design-to-cost). 목표 원가 못 맞추면 출시하지 않는다."},
+ {ch:11,t:"tf",s:14,q:"환율 상승(자국 통화 약세)은 수출을 불리하게 만든다.",a:false,e:"자국 통화 약세 → 수출 유리(가격 인하 또는 횡재 수익). 강세가 불리.",trap:"반대로 뒤집기"},
+ {ch:11,t:"tf",s:15,q:"인플레이션이 심한 국가에서는 원가계산 시 선입선출(FIFO)보다 후입선출(LIFO)이 적절하다.",a:true,e:"물가상승률에 맞춰 계속 가격을 올려 영업이익 유지."},
+ {ch:11,t:"mc",s:21,q:"본사가 전 세계 통일 원칙을 정하고 구체적 적용은 현지에 맞게 조정하는 가격전략은?",c:["세계중심적 가격 전략","본국중심적 가격 전략","현지시장중심 가격 전략","단순원가가산법"],a:0,e:"본국중심 = 어디서나 동일 가격, 현지중심 = 국가 관리자가 자체 설정(중개거래 문제)."},
+ {ch:11,t:"mc",s:22,q:"회색시장의 문제점이 아닌 것은?",c:["독점권의 훼손","무임승차 문제","유통망과의 관계 손상","제품 공급 부족의 해소"],a:3,e:"문제점: 독점권 훼손 / 무임승차 / 유통망 관계 손상 / 가격 정책 손상 / 명성·법적 책임."},
+ {ch:11,t:"tf",s:25,q:"제조업체가 도매상·소매상과 공모해 특정 소매가격을 유지하는 것은 수평적 가격 담합이다.",a:false,e:"수직적 가격 담합. 수평적 = 같은 업계 경쟁업체끼리.",trap:"개념 바꿔치기"},
+ {ch:11,t:"tf",s:27,q:"원가에 기반한 이전가격 결정은 자회사 세금 부담 때문에 가급적 낮은 가격 책정을 목적으로 한다.",a:true,e:"시장 기반 / 원가 기반 / 협상 기반(시장 가격이 자주 변할 때)."}
+];
+const KEY='mix0711-v1',CH=[7,8,9,10,11];
+let st={R:{},seed:null,f:0};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(seed){const r=rng(seed),o=Q.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+/* 보기 순서를 문항마다 고정된 방식으로 섞어 정답 위치를 고르게 */
+Q.forEach((q,k)=>{if(q.t!=='mc')return;const r=rng(7919*(k+1)),o=q.c.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q.c=o.map(i=>q.c[i]);q.a=o.indexOf(q.a)});
+if(st.seed==null){st.seed=Date.now()%1e9;save()}
+let base=shuffled(st.seed),order=[],pos=0,done=false,retry=null;
+const R=()=>st.R;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ans=q=>q.t==='tf'?(q.a?'참':'거짓'):`${q.a+1}번 ${q.c[q.a]}`;
+const pad=n=>String(n).padStart(2,'0');
+function build(){order=retry||base.filter(i=>!st.f||Q[i].ch===st.f);if(pos>=order.length)pos=0}
+function bars(){
+  $('bars').innerHTML=CH.map(c=>{const qs=Q.map((q,i)=>i).filter(i=>Q[i].ch===c),o=qs.filter(i=>R()[i]&&R()[i].ok).length,x=qs.filter(i=>R()[i]&&!R()[i].ok).length;
+    return `<div class="bar"><b>Ch.${pad(c)}<span>${o}/${qs.length}</span></b><div class="track" role="img" aria-label="Ch.${pad(c)} 정답 ${o}, 오답 ${x}, 전체 ${qs.length}"><i class="o" style="width:${o/qs.length*100}%"></i><i class="x" style="width:${x/qs.length*100}%"></i></div></div>`}).join('');
+  $('chips').innerHTML=[0,...CH].map(c=>`<button data-f="${c}" aria-pressed="${!retry&&st.f===c}">${c?'Ch.'+pad(c):'전체 섞기'}</button>`).join('')+(retry?'<button aria-pressed="true" data-f="r">틀린 문제</button>':'');
+}
+function render(){
+  bars();
+  $('dots').innerHTML=order.map((qi,i)=>{const r=R()[qi];return `<button data-i="${i}" class="${r?(r.ok?'ok':'no'):''} ${!done&&i===pos?'cur':''}" aria-label="${i+1}번">${i+1}</button>`}).join('');
+  if(done)return renderEnd();
+  const qi=order[pos],q=Q[qi],r=R()[qi];
+  const opts=q.t==='tf'
+    ?`<div class="opts tf">${[true,false].map(v=>{let c='';if(r){if(v===q.a)c='right';else if(r.g===v)c='wrong'}return `<button data-v="${v}" class="${c}" ${r?'disabled':''}>${v?'참':'거짓'}</button>`}).join('')}</div>`
+    :`<div class="opts">${q.c.map((c,i)=>{let k='';if(r){if(i===q.a)k='right';else if(r.g===i)k='wrong'}return `<button data-v="${i}" class="${k}" ${r?'disabled':''}><span class="n">${i+1}</span><span>${esc(c)}</span></button>`}).join('')}</div>`;
+  const fb=r?`<div class="fb ${r.ok?'ok':'no'}"><strong>${r.ok?'정답':'오답'}</strong>정답: ${esc(ans(q))}<br>${esc(q.e)}${q.trap?`<br><span class="trap">함정: ${esc(q.trap)}</span>`:''}</div>
+    <figure><img src="slides/c${pad(q.ch)}-s${pad(q.s)}.jpg" alt="강의안 Ch.${pad(q.ch)} 슬라이드 ${q.s}" loading="lazy"><figcaption>근거: 강의안 Ch.${pad(q.ch)} 슬라이드 ${q.s}</figcaption></figure>`:'';
+  $('card').innerHTML=`<div class="qh"><span><span class="tag">Ch.${pad(q.ch)}</span> · ${q.t==='tf'?'O/X':'객관식'} · 슬라이드 ${q.s}</span><span>${pos+1} / ${order.length}</span></div>
+  <p class="qt">${esc(q.q)}</p>${opts}${fb}
+  <div class="nav"><button id="prev" ${pos?'':'disabled'}>← 이전</button>${pos<order.length-1?'<button id="next" class="'+(r?'pri':'')+'">다음 →</button>':'<button id="fin" class="pri">결과 보기</button>'}</div>`;
+}
+function renderEnd(){
+  const got=order.filter(i=>R()[i]),ok=got.filter(i=>R()[i].ok).length,wrong=got.filter(i=>!R()[i].ok);
+  const pct=order.length?Math.round(ok/order.length*100):0;
+  $('card').innerHTML=`<div class="end"><div class="big">${ok} / ${order.length}</div><p class="sub">${pct}점 환산${order.length-got.length?` · 안 푼 문제 ${order.length-got.length}개`:''} · ${wrong.length?'위 막대에서 빨간 칸이 많은 단원이 약점이에요':'모두 맞혔어요!'}</p>
+  <div class="row">${wrong.length?'<button class="pri" id="retry">틀린 문제만 다시</button>':''}<button id="again">새로 섞어서 처음부터</button></div>
+  ${wrong.length?`<div class="list">${wrong.map(i=>`<div><b>Ch.${pad(Q[i].ch)} 슬라이드 ${Q[i].s}</b> · ${esc(Q[i].q)}<br>정답: ${esc(ans(Q[i]))}</div>`).join('')}</div>`:''}</div>`;
+}
+$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='prev'){pos--;return render()}
+  if(b.id==='next'){pos++;return render()}
+  if(b.id==='fin'){done=true;return render()}
+  if(b.id==='again'){order.forEach(i=>delete st.R[i]);if(!st.f&&!retry){st.seed=Date.now()%1e9;base=shuffled(st.seed)}retry=null;save();pos=0;done=false;build();return render()}
+  if(b.id==='retry'){retry=order.filter(i=>R()[i]&&!R()[i].ok);retry.forEach(i=>delete st.R[i]);save();pos=0;done=false;build();return render()}
+  if(b.dataset.v!==undefined){const qi=order[pos],q=Q[qi];if(R()[qi])return;const g=q.t==='tf'?b.dataset.v==='true':+b.dataset.v;st.R[qi]={g,ok:g===q.a};save();render()}
+});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f==='r')return;st.f=+b.dataset.f;retry=null;save();pos=0;done=false;build();render()});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=+b.dataset.i;done=false;render()});
+document.addEventListener('keydown',e=>{if(done||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&pos<order.length-1){pos++;render()}if(e.key==='ArrowLeft'&&pos>0){pos--;render()}});
+build();
+/* 처음 열면 아직 안 푼 첫 문제로 */
+const fi=order.findIndex(i=>!R()[i]);if(fi>0)pos=fi;
+render();
+}
+</script>
+</body>
+</html>
