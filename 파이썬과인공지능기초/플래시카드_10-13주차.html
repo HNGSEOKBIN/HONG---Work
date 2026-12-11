@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬과 인공지능 기초 — 플래시카드 (10~13주차)</title>
+<meta name="claude:search" content="파이썬과 인공지능 기초 10~13주차 시험 대비 플래시카드. 카드를 눌러 뒤집어 정답을 확인하고, 알아요·모르겠어요로 분류해 모르는 카드만 반복한다. 단어장 앱 같은 암기 카드.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study tool, one card at a time
+   IDEA: a stack of index cards from a lab notebook
+   PICTURE: the card itself, large, flipping
+   COLOUR and TYPE: oxford blue band, white card, magenta for "모름"; Red Hat Display + Text
+   LAYOUT: band with filters, card centred, two big answer buttons under it */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--band:light-dark(#0b1f4b,#0d1a3a);--card:light-dark(#fff,#13224a);--ink:light-dark(#0b1630,#e8ecf6);--mute:light-dark(#5a6683,#9aa6c4);--line:light-dark(#d5dbe8,#24345f);--acc:#e0115f;--ok:light-dark(#0a7a4b,#3fd18f);--back:light-dark(#f6f8fc,#0f1d40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:16px max(4vw,14px) 14px}
+h1{font:700 clamp(20px,3.4vw,28px)/1.15 "Red Hat Display","Apple SD Gothic Neo",sans-serif;margin:0 0 10px;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.chip.on{background:#fff;color:#0b1f4b;border-color:#fff;font-weight:500}
+.chip:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stat{font-size:14px;opacity:.85;margin-top:10px}
+.bar{height:5px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .k{background:#3fd18f}.bar .u{background:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.scene{perspective:1400px}
+.card{position:relative;min-height:340px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s ease}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px rgba(11,31,75,.5);overflow:auto}
+.back{transform:rotateY(180deg);background:var(--back)}
+.tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag b{font-weight:500;color:var(--ink)}
+.txt{flex:1;display:flex;align-items:center;font-size:clamp(18px,2.6vw,22px);line-height:1.5;padding:14px 0;white-space:pre-wrap}
+.back .txt{font-size:clamp(16px,2.2vw,19px)}
+.hint{font-size:13px;color:var(--mute);text-align:center}
+.st{font-size:12px;padding:1px 8px;border-radius:9px;border:1px solid currentColor}
+.st.k{color:var(--ok)}.st.u{color:var(--acc)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:rgba(127,140,170,.15);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.big{font:500 16px/1.2 inherit;font-family:inherit;min-height:52px;border-radius:12px;border:2px solid;cursor:pointer;background:var(--card)}
+.big.u{border-color:var(--acc);color:var(--acc)}.big.k{border-color:var(--ok);color:var(--ok)}
+.big:hover{filter:brightness(1.05)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sm{font:inherit;font-size:14px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pos{font-size:14px;color:var(--mute)}
+.empty{text-align:center;padding:60px 10px;color:var(--mute)}
+.keys{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
+@media(max-width:600px){.card{min-height:300px}.face{padding:18px}.keys{display:none}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>플래시카드 · 파이썬과 인공지능 기초 10~13주차</h1>
+  <div class="row" id="weeks"></div>
+  <div class="row" style="margin-top:8px">
+    <button class="chip on" id="mAll">전체 카드</button>
+    <button class="chip" id="mUnk">모르는 카드만</button>
+    <button class="chip" id="mNew">안 본 카드만</button>
+    <button class="chip" id="mShuf">섞기</button>
+    <button class="chip" id="mType">서술형만</button>
+  </div>
+  <div class="stat" id="stat"></div>
+  <div class="bar"><i class="k" id="bk"></i><i class="u" id="bu"></i></div>
+</header>
+<main>
+  <div id="stage"></div>
+  <div class="keys">스페이스 = 뒤집기 · ← → = 이전/다음 · 1 = 모르겠어요 · 2 = 알아요</div>
+  <div style="text-align:center;margin-top:18px"><button class="sm" id="reset">기록 초기화</button></div>
+</main>
+<script>
+const CARDS = [{"id": "q1", "w": 10, "t": "단답 1번", "f": "입력신호의 총합이 활성화를 일으키는지 정하는 함수는?", "b": "활성화 함수"}, {"id": "q2", "w": 10, "t": "단답 2번", "f": "퍼셉트론에서 쓰는 활성화 함수는? 그리고 이 함수를 무엇으로 바꾼 것이 \"신경망으로 가는 열쇠\"였나?", "b": "계단 함수 → 시그모이드 함수"}, {"id": "q3", "w": 10, "t": "단답 3번", "f": "시그모이드 함수 h(x)의 식을 쓰시오.", "b": "h(x) = 1 / (1 + exp(−x))"}, {"id": "q4", "w": 10, "t": "단답 4번", "f": "기울기 소실 문제를 해결하려고 시그모이드 대신 쓰는 활성화 함수는?", "b": "ReLU"}, {"id": "q5", "w": 10, "t": "단답 5번", "f": "ReLU에서 x<0 구간의 기울기가 0이 되는 문제의 이름은? 해결 방법은?", "b": "Dying ReLU 문제 → Leaky ReLU 사용"}, {"id": "q6", "w": 10, "t": "단답 6번", "f": "퍼셉트론(선형 이진 분류기)이 풀지 못하는 논리 문제는? 무엇으로 해결했나?", "b": "XOR → 오차역전파 알고리즘과 다층 퍼셉트론"}, {"id": "q7", "w": 10, "t": "단답 7번", "f": "출력층 설계에서 회귀 문제와 분류 문제에 각각 쓰는 함수는?", "b": "회귀는 항등 함수, 분류는 소프트맥스 함수"}, {"id": "q8", "w": 10, "t": "단답 8번", "f": "소프트맥스 함수 출력값의 두 가지 특징은?", "b": "출력이 0~1 사이이고, 출력의 총합이 1"}, {"id": "q9", "w": 10, "t": "단답 9번", "f": "손실함수를 간단히 정의하시오.", "b": "신경망의 학습 결과와 훈련 데이터 레이블의 차이를 나타내는 지표. 이 값을 최소화하는 W, b를 찾는다."}, {"id": "q10", "w": 10, "t": "단답 10번", "f": "손실함수 두 가지(약어 포함)를 쓰고, 각각의 파이썬 return 식을 쓰시오.", "b": "MSE는 `0.5*np.sum((y-t)**2)`, CEE는 `-np.sum(t*np.log(y+delta))`"}, {"id": "q11", "w": 10, "t": "단답 11번", "f": "계단함수로는 신경망 학습이 안 되고 시그모이드로는 되는 이유는?", "b": "계단함수는 미분 기울기가 (0 지점을 빼면) 0이라서 W, b를 업데이트할 수 없다. 시그모이드는 기울기가 0이 되지 않는다."}, {"id": "q12", "w": 10, "t": "단답 12번", "f": "섀넌 엔트로피에서 사건의 발생 확률과 정보량은 어떤 관계인가?", "b": "발생 확률이 낮을수록 정보량이 크다."}, {"id": "z0", "w": 10, "t": "서술형 퀴즈 · ① 활성화 함수", "f": "활성화 함수를 예를 들어 간단히 설명하세요.", "b": "활성화 함수는 입력 신호의 총합이 활성화를 일으키는지 정하는 함수다. 예를 들어 퍼셉트론은 계단 함수를 쓰고, 이를 h(x)=1/(1+exp(−x))인 시그모이드 함수로 바꾼 것이 신경망으로 가는 열쇠였다. 기울기 소실 문제를 해결하려고 ReLU를 쓰며, ReLU의 x<0 기울기가 0이 되는 Dying ReLU 문제는 Leaky ReLU로 해결한다."}, {"id": "z1", "w": 10, "t": "서술형 퀴즈 · ② 출력층", "f": "출력층 설계를 예를 들어 간단히 설명하세요.", "b": "출력층은 문제 종류에 맞는 활성화 함수를 쓴다. 회귀 문제에는 입력을 그대로 출력하는 항등 함수를, 분류 문제에는 소프트맥스 함수를 쓴다. 소프트맥스의 출력은 0~1 사이이고 총합이 1이므로 각 클래스의 확률로 해석할 수 있다."}, {"id": "z2", "w": 10, "t": "서술형 퀴즈 · ③ 손실함수", "f": "손실함수를 예를 들어 간단히 설명하세요.", "b": "손실함수는 신경망의 학습 결과와 훈련 데이터 레이블의 차이를 나타내는 지표로, 이 값을 최소화하는 W, b를 찾는 것이 학습이다. 예를 들어 평균 제곱 오차 MSE는 0.5*np.sum((y-t)**2), 교차 엔트로피 오차 CEE는 -np.sum(t*np.log(y+delta))로 계산한다. 계단함수는 기울기가 0이라 W, b를 업데이트할 수 없어서 시그모이드처럼 기울기가 0이 되지 않는 함수를 쓴다."}, {"id": "q13", "w": 11, "t": "단답 13번", "f": "오차역전파법이란? 수치미분에 비해 어떤 장점이 있나?", "b": "가중치 W의 기울기를 효율적으로 계산하는 방법. 수치미분은 계산 시간이 오래 걸린다."}, {"id": "q14", "w": 11, "t": "단답 14번", "f": "오차역전파법의 바탕이 되는 미분 법칙은?", "b": "연쇄법칙(chain rule)"}, {"id": "q15", "w": 11, "t": "단답 15번", "f": "덧셈 노드의 역전파에서는 상류 값이 어떻게 전달되나?", "b": "상류 값을 그대로(×1) 하류로 전달한다."}, {"id": "q16", "w": 11, "t": "단답 16번", "f": "z = x × y, x=10, y=5, 상류 미분값이 1.3일 때 ∂L/∂x와 ∂L/∂y는?", "b": "∂L/∂x = 1.3×5 = 6.5, ∂L/∂y = 1.3×10 = 13 (곱셈 노드는 입력을 서로 바꿔서 곱한다)"}, {"id": "q17", "w": 11, "t": "단답 17번", "f": "기울기 소실 문제(Vanishing Gradient)란?", "b": "역전파가 출력층에서 입력층으로 갈수록 기울기가 점점 작아져서 학습이 안 되는 문제"}, {"id": "q18", "w": 11, "t": "단답 18번", "f": "SGD의 단점 두 가지는?", "b": "진동(oscillation, shooting) 문제, 그리고 local minimum으로 수렴하는 문제"}, {"id": "q19", "w": 11, "t": "단답 19번", "f": "경사 하강법에 관성(가속도)을 더한 갱신 방법은?", "b": "모멘텀(Momentum). v ← αv − η·∂L/∂W, W ← W + v"}, {"id": "q20", "w": 11, "t": "단답 20번", "f": "AdaGrad는 학습률을 어떻게 조정하나?", "b": "기울기가 큰 매개변수일수록 학습률을 작게 한다 (매개변수마다 적응적으로 조정)."}, {"id": "q21", "w": 11, "t": "단답 21번", "f": "EMA의 풀네임과 식을 쓰시오.", "b": "Exponential Moving Average(지수 이동 평균). x[n] = α·x[n−1] + (1−α)·y[n]"}, {"id": "q22", "w": 11, "t": "단답 22번", "f": "EMA에서 α 값이 커지면 어떻게 되나?", "b": "평균에 반영되는 윈도우 크기가 커져서 곡선이 부드러워진다 (α=0.9면 약 10개 데이터의 이동평균)."}, {"id": "q23", "w": 11, "t": "단답 23번", "f": "Adam은 어떤 두 알고리즘을 합친 것인가?", "b": "EMA 기반 모멘텀 + RMSprop"}, {"id": "q24", "w": 11, "t": "단답 24번", "f": "시그모이드나 tanh를 쓸 때와 ReLU를 쓸 때 각각 쓰는 가중치 초기값은?", "b": "시그모이드나 tanh는 Xavier 초기값, ReLU는 He 초기값"}, {"id": "q25", "w": 11, "t": "단답 25번", "f": "오버피팅이란? 이를 막는 방법 두 가지는?", "b": "훈련 데이터에만 맞춰져서 시험 데이터에 잘 적용되지 않는 문제. 막는 방법은 가중치 감소(weight decay)와 드롭아웃(Dropout)."}, {"id": "q26", "w": 11, "t": "단답 26번", "f": "드롭아웃은 훈련 때와 시험 때 어떻게 다르게 동작하나?", "b": "훈련 때는 은닉층 뉴런을 무작위로 삭제한다. 시험 때는 모든 뉴런이 동작한다."}, {"id": "q27", "w": 11, "t": "단답 27번", "f": "완전연결(Affine) 계층의 문제점은? CNN과 연결해서 쓰시오.", "b": "(1,28,28) 이미지를 (784,1) 1차원으로 바꿔서 이미지의 형상을 이해하지 못한다. 그래서 형상을 유지하는 합성곱 계층을 쓴다."}, {"id": "q28", "w": 11, "t": "단답 28번", "f": "패딩(padding)과 스트라이드(stride)를 각각 정의하시오.", "b": "패딩은 합성곱 전에 주변을 0으로 채우는 것. 스트라이드는 필터를 적용하는 위치의 간격."}, {"id": "q29", "w": 11, "t": "단답 29번", "f": "풀링 계층이란? 값 31, 15, 0, 100에 평균 풀링을 하면 결과는?", "b": "세로·가로 방향의 공간을 줄이는 연산. 결과는 (31+15+0+100)/4 = 36.5"}, {"id": "q30", "w": 11, "t": "단답 30번", "f": "3채널(RGB) 데이터에서는 합성곱을 어떻게 하나?", "b": "채널마다 입력과 필터를 합성곱한 뒤 그 결과를 더한다."}, {"id": "q31", "w": 11, "t": "단답 31번", "f": "3차원 입력을 2차원 행렬로 펼쳐서 합성곱이나 풀링을 하게 해주는 함수는?", "b": "im2col (image to column)"}, {"id": "z3", "w": 11, "t": "서술형 퀴즈 · ① 오류역전파법", "f": "오류(오차)역전파법을 예를 들어 간단히 설명하세요.", "b": "오차역전파법은 연쇄법칙을 이용해 출력층에서 입력층 방향으로 미분값을 전달하며 가중치 W의 기울기를 효율적으로 계산하는 방법으로, 계산 시간이 오래 걸리는 수치미분보다 빠르다. 예를 들어 덧셈 노드는 상류 값을 그대로 전달하고, 곱셈 노드 z=x×y(x=10, y=5)에 상류 값 1.3이 오면 입력을 서로 바꿔 곱해 ∂L/∂x=1.3×5=6.5, ∂L/∂y=1.3×10=13이 된다."}, {"id": "z4", "w": 11, "t": "서술형 퀴즈 · ② EMA 알고리즘", "f": "EMA 알고리즘을 예를 들어 간단히 설명하세요.", "b": "EMA(Exponential Moving Average, 지수 이동 평균)는 x[n] = α·x[n−1] + (1−α)·y[n]처럼 이전 평균에 새 값을 일정 비율로 섞어, 최근 값에 더 큰 가중을 주는 평균이다. α가 커지면 반영되는 윈도우가 커져 곡선이 부드러워지며, 예를 들어 α=0.9이면 약 10개 데이터의 이동평균과 비슷하다. Adam은 이 EMA를 이용한 모멘텀과 RMSprop을 합친 옵티마이저다."}, {"id": "z5", "w": 11, "t": "서술형 퀴즈 · ③ CNN 알고리즘 (학습 기술·합성곱)", "f": "CNN 알고리즘을 예를 들어 간단히 설명하세요.", "b": "CNN은 이미지의 형상을 유지하는 합성곱 계층으로 특징을 뽑는 신경망이다. 완전연결(Affine) 계층은 (1,28,28) 이미지를 (784,1) 1차원으로 펼쳐 이미지의 형상을 이해하지 못하기 때문에 CNN은 합성곱 계층을 쓴다. 학습할 때는 시그모이드·tanh엔 Xavier, ReLU엔 He 초기값을 쓰고, 오버피팅은 가중치 감소와 드롭아웃(훈련 때 뉴런을 무작위로 삭제, 시험 때는 모두 동작)으로 막는다."}, {"id": "q32", "w": 12, "t": "단답 32번", "f": "Transformer를 처음 소개한 논문 제목과 발표 기관, 연도는?", "b": "\"Attention Is All You Need\", 구글, 2017"}, {"id": "q33", "w": 12, "t": "단답 33번", "f": "Transformer의 핵심 개념 세 가지는?", "b": "Self-Attention, Multi-Head Attention, Positional Encoding"}, {"id": "q34", "w": 12, "t": "단답 34번", "f": "Attention score란? (Q, K, V를 써서)", "b": "Query와 Key 사이의 유사도. Q와 K의 유사도에 따라 V를 가져온다."}, {"id": "q35", "w": 12, "t": "단답 35번", "f": "BERT의 풀네임은? Transformer의 어느 부분만 쓰나?", "b": "Bidirectional Encoder Representations from Transformers. Encoder만 쓴다 (구글, 2018)."}, {"id": "q36", "w": 12, "t": "단답 36번", "f": "BERT의 적용 분야 네 가지는?", "b": "텍스트 분류, 질의응답(QA), 개체명 인식(NER), 문장 유사도"}, {"id": "q37", "w": 12, "t": "단답 37번", "f": "GPT의 풀네임은? Transformer의 어느 부분만 쓰나?", "b": "Generative Pre-trained Transformer. Decoder만 쓴다 (OpenAI)."}, {"id": "q38", "w": 12, "t": "단답 38번", "f": "생성형 AI란? 기존 AI와 무엇이 다른가?", "b": "텍스트, 이미지, 오디오, 비디오 같은 새 콘텐츠를 만드는 AI. 기존 AI는 데이터 분석과 패턴 인식에 집중했고, 생성형 AI는 창의적인 결과물을 만든다."}, {"id": "q39", "w": 12, "t": "단답 39번", "f": "텍스트로 이미지를 만드는 생성 모델 두 가지와 개발사는?", "b": "DALL-E (OpenAI), Stable Diffusion (Stability AI)"}, {"id": "q40", "w": 12, "t": "단답 40번", "f": "Meta가 만든 오픈소스 LLM은?", "b": "Llama"}, {"id": "q41", "w": 12, "t": "단답 41번", "f": "LLM의 한계 중 \"존재하지 않는 사실을 그럴듯하게 만들어내는 것\"을 무엇이라 하나?", "b": "환각(Hallucination)"}, {"id": "q42", "w": 12, "t": "단답 42번", "f": "LLM의 한계를 극복하는 방법으로 PPT에 나온 기술은?", "b": "검색 증강 생성(RAG)"}, {"id": "z6", "w": 12, "t": "서술형 퀴즈 · ① CNN 알고리즘 (패딩·스트라이드·풀링)", "f": "CNN의 패딩, 스트라이드, 풀링을 예를 들어 간단히 설명하세요.", "b": "패딩은 합성곱 전에 입력 주변을 0으로 채우는 것이고, 스트라이드는 필터를 적용하는 위치의 간격이다. 풀링은 세로·가로 공간을 줄이는 연산으로, 예를 들어 31, 15, 0, 100에 평균 풀링을 하면 (31+15+0+100)/4 = 36.5가 된다. RGB 3채널은 채널마다 합성곱한 결과를 더하며, im2col로 3차원 입력을 2차원 행렬로 펼쳐 계산한다."}, {"id": "z7", "w": 12, "t": "서술형 퀴즈 · ② BERT와 GPT", "f": "BERT와 GPT를 비교해 간단히 설명하세요.", "b": "둘 다 2017년 구글의 \"Attention Is All You Need\"에서 소개된 Transformer(Self-Attention, Multi-Head Attention, Positional Encoding)를 바탕으로 한다. BERT(Bidirectional Encoder Representations from Transformers)는 구글이 2018년에 만든 모델로 Encoder만 써서 텍스트 분류, 질의응답, 개체명 인식, 문장 유사도에 쓰인다. GPT(Generative Pre-trained Transformer)는 OpenAI의 모델로 Decoder만 써서 문장을 생성한다."}, {"id": "z8", "w": 12, "t": "서술형 퀴즈 · ③ 생성형 AI", "f": "생성형 AI를 예를 들어 간단히 설명하세요.", "b": "생성형 AI는 텍스트, 이미지, 오디오, 비디오 같은 새 콘텐츠를 만드는 AI로, 데이터 분석과 패턴 인식에 집중한 기존 AI와 달리 창의적인 결과물을 만든다. 예를 들어 OpenAI의 DALL-E, Stability AI의 Stable Diffusion은 텍스트로 이미지를 만들고, Meta의 Llama는 오픈소스 LLM이다. LLM은 존재하지 않는 사실을 그럴듯하게 만드는 환각 같은 한계가 있으며, 검색 증강 생성(RAG)으로 극복한다."}, {"id": "q43", "w": 13, "t": "단답 43번", "f": "RLHF의 풀네임과 학습 순서 세 단계는?", "b": "Reinforcement Learning from Human Feedback. ① 언어 모델 사전학습 → ② 보상 모델(Reward Model) 학습용 데이터 수집과 학습 → ③ 강화학습으로 언어 모델 fine-tuning"}, {"id": "q44", "w": 13, "t": "단답 44번", "f": "RLHF 데이터를 모으기 어려운 이유는?", "b": "사람이 직접 라벨을 다는 비용(human annotation)이 비싸다."}, {"id": "q45", "w": 13, "t": "단답 45번", "f": "GPT의 학습 두 단계는? 사전학습에서 하는 작업과 손실 함수는?", "b": "사전학습(Pre-training)과 미세조정(Fine-tuning). 사전학습에서는 다음 단어를 예측하고, 손실 함수로 Cross-Entropy Loss를 쓴다."}, {"id": "q46", "w": 13, "t": "단답 46번", "f": "GPT-2와 GPT-3의 파라미터 수는?", "b": "GPT-2는 15억 개, GPT-3는 1750억 개"}, {"id": "q47", "w": 13, "t": "단답 47번", "f": "Zero-shot, One-shot, Few-shot을 구분해서 쓰시오.", "b": "Zero-shot은 추가 학습 없이 작업을 수행, One-shot은 예제 하나로, Few-shot은 예제 몇 개로 수행"}, {"id": "q48", "w": 13, "t": "단답 48번", "f": "ANI, AGI, ASI의 풀네임과 각각의 뜻은?", "b": "ANI(Artificial Narrow Intelligence, 약한 AI)는 특정 작업만 하고 현재 존재하는 유일한 AI. AGI(Artificial General Intelligence, 강한 AI)는 인간 수준의 범용 지능으로 아직 연구 단계. ASI(Artificial Super Intelligence)는 인간의 모든 능력을 넘어서는 AI."}, {"id": "q49", "w": 13, "t": "단답 49번", "f": "기능 기반 AI 분류 네 가지를 쓰시오. IBM 딥 블루는 어디에 속하나?", "b": "반응형 기계, 제한적 기억, 마음 이론, 자각형 AI. 딥 블루는 반응형 기계."}, {"id": "q50", "w": 13, "t": "단답 50번", "f": "AI의 의사결정 과정을 투명하게 만들어 신뢰성을 높이는 AI는?", "b": "설명 가능한 AI (XAI)"}, {"id": "q51", "w": 13, "t": "단답 51번", "f": "Gemini의 핵심 특징으로, 여러 형태의 데이터를 함께 처리하는 학습 방식은?", "b": "멀티모달 학습(Multimodal Learning)"}, {"id": "q52", "w": 13, "t": "단답 52번", "f": "구글의 AGI 레벨 구분(0~6)에서 내린 결론은?", "b": "레벨 2를 넘는 현존 AI 모델은 없다 (레벨 5가 AGI 또는 ASI)."}, {"id": "z9", "w": 13, "t": "서술형 퀴즈 · ① RLHF", "f": "RLHF를 간단히 설명하세요.", "b": "RLHF(Reinforcement Learning from Human Feedback)는 사람의 피드백으로 언어 모델을 강화학습시키는 방법이다. ① 언어 모델을 사전학습하고 → ② 사람이 매긴 평가로 보상 모델(Reward Model)용 데이터를 모아 학습한 뒤 → ③ 그 보상으로 강화학습해 언어 모델을 fine-tuning한다. 사람이 직접 라벨을 다는 비용이 비싸 데이터를 모으기 어렵다는 한계가 있다."}, {"id": "z10", "w": 13, "t": "서술형 퀴즈 · ② ANI, AGI, ASI", "f": "ANI, AGI, ASI를 예를 들어 간단히 설명하세요.", "b": "인공지능은 능력에 따라 셋으로 나뉜다. ANI(Artificial Narrow Intelligence, 약한 AI)는 특정 작업만 하며 현재 존재하는 유일한 AI다. AGI(Artificial General Intelligence, 강한 AI)는 인간 수준의 범용 지능으로 아직 연구 단계이고, ASI(Artificial Super Intelligence)는 인간의 모든 능력을 넘어서는 AI다. 구글의 AGI 레벨 구분에 따르면 레벨 2를 넘는 현존 AI 모델은 없다."}, {"id": "z11", "w": 13, "t": "서술형 퀴즈 · ③ cuda (14주차 「GPU 개요」 슬라이드)", "f": "CUDA를 예를 들어 간단히 설명하세요.", "b": "CUDA(Compute Unified Device Architecture)는 NVIDIA가 2006년에 내놓은, GPU를 그래픽뿐 아니라 범용 병렬 계산에 쓰게 해 주는 플랫폼이다. CPU가 소수의 강력한 코어로 순차 처리한다면, GPU는 수천 개의 CUDA 코어(이를 묶은 SM)로 병렬 처리한다. CUDA는 그리드 → 블록(SM에 할당) → 스레드(CUDA 코어에서 실행) 구조로 작업을 나누며, 딥러닝의 행렬 연산을 동시에 처리해 학습을 빠르게 한다."}];
+{
+const KEY = "py-ai-flash-10-13";
+let rec = {}; try { rec = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { rec = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch(e) {} };
+let week = 0, mode = "all", shuf = null, essay = false, i = 0, list = [];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = t => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+const stage = document.getElementById("stage");
+
+function build(){
+  list = CARDS.filter(c => (!week || c.w === week) && (!essay || c.id[0] === "z"));
+  if (mode === "unk") list = list.filter(c => rec[c.id] === "u");
+  if (mode === "new") list = list.filter(c => !rec[c.id]);
+  if (shuf) list = list.slice().sort((a,b) => shuf[a.id] - shuf[b.id]);
+  if (i >= list.length) i = Math.max(0, list.length - 1);
+  show();
+}
+function show(){
+  stat();
+  if (!list.length){ stage.innerHTML = `<div class="empty">${mode==="unk" ? "모르는 카드가 없어요. 잘했어요!" : "해당하는 카드가 없어요."}</div>`; return; }
+  const c = list[i], s = rec[c.id];
+  const badge = s ? `<span class="st ${s}">${s==="k"?"알아요":"모름"}</span>` : "";
+  stage.innerHTML = `<div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="카드 뒤집기">
+    <div class="face front"><div class="tag"><span><b>${c.w}주차</b> · ${esc(c.t)}</span>${badge}</div><div class="txt">${fmt(c.f)}</div><div class="hint">눌러서 정답 보기</div></div>
+    <div class="face back"><div class="tag"><span><b>정답</b> · ${c.w}주차 · ${esc(c.t)}</span>${badge}</div><div class="txt">${fmt(c.b)}</div><div class="hint">맞혔으면 ‘알아요’, 아니면 ‘모르겠어요’</div></div>
+  </div></div>
+  <div class="acts"><button class="big u" id="bU">모르겠어요</button><button class="big k" id="bK">알아요</button></div>
+  <div class="nav"><button class="sm" id="prev">← 이전</button><span class="pos">${i+1} / ${list.length}</span><button class="sm" id="next">다음 →</button></div>`;
+  const card = document.getElementById("card");
+  card.onclick = () => card.classList.toggle("flip");
+  document.getElementById("bU").onclick = () => mark("u");
+  document.getElementById("bK").onclick = () => mark("k");
+  document.getElementById("prev").onclick = () => go(-1);
+  document.getElementById("next").onclick = () => go(1);
+}
+function go(d){ if (!list.length) return; i = (i + d + list.length) % list.length; show(); }
+function mark(r){
+  const c = list[i]; if (!c) return; rec[c.id] = r; save();
+  if ((mode === "unk" && r === "k") || mode === "new") { build(); return; }
+  if (i < list.length - 1) i++; show();
+}
+function stat(){
+  const L = CARDS.filter(c => (!week || c.w === week) && (!essay || c.id[0] === "z"));
+  const k = L.filter(c => rec[c.id] === "k").length, u = L.filter(c => rec[c.id] === "u").length;
+  document.getElementById("stat").textContent = `${week ? week + "주차" : "전체"} ${L.length}장 · 알아요 ${k} · 모름 ${u} · 안 봄 ${L.length - k - u}`;
+  document.getElementById("bk").style.width = (L.length ? k*100/L.length : 0) + "%";
+  document.getElementById("bu").style.width = (L.length ? u*100/L.length : 0) + "%";
+}
+const W = document.getElementById("weeks");
+[0,10,11,12,13].forEach(w => {
+  const b = document.createElement("button"); b.className = "chip" + (w ? "" : " on"); b.textContent = w ? w + "주차" : "전체 주차";
+  b.onclick = () => { week = w; i = 0; [...W.children].forEach(x => x.classList.remove("on")); b.classList.add("on"); build(); };
+  W.appendChild(b);
+});
+const modes = {mAll:"all", mUnk:"unk", mNew:"new"};
+Object.keys(modes).forEach(id => document.getElementById(id).onclick = e => {
+  mode = modes[id]; i = 0; Object.keys(modes).forEach(x => document.getElementById(x).classList.remove("on")); e.currentTarget.classList.add("on"); build();
+});
+document.getElementById("mShuf").onclick = e => {
+  if (shuf) { shuf = null; e.currentTarget.classList.remove("on"); } else { shuf = {}; CARDS.forEach(c => shuf[c.id] = Math.random()); e.currentTarget.classList.add("on"); }
+  i = 0; build();
+};
+document.getElementById("mType").onclick = e => { essay = !essay; e.currentTarget.classList.toggle("on", essay); i = 0; build(); };
+document.getElementById("reset").onclick = () => { rec = {}; save(); build(); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.key === " ") { e.preventDefault(); document.getElementById("card")?.classList.toggle("flip"); }
+  else if (e.key === "ArrowRight") go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === "1") mark("u");
+  else if (e.key === "2") mark("k");
+});
+build();
+}
+</script>
+</body>
+</html>
