@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이썬과 인공지능 기초 — Canvas 퀴즈 주제별 (10~13주차)</title>
+<meta name="claude:search" content="파이썬과 인공지능 기초 10~13주차 강의별 예상 퀴즈와 키워드 빈칸 단답식 연습 문제. 빈칸을 입력해 채점하고, 서술형 퀴즈 답안을 직접 써 본 뒤 모범 답안과 비교한다. 시험 대비 문제집 같은 풀이 페이지.">
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e5e7eb;--acc:#2563eb;--ok:#15803d;--okbg:#ecfdf3;--no:#b91c1c;--nobg:#fef2f2}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16181c;--card:#1f2228;--ink:#e6e8eb;--mute:#9aa1ab;--line:#2f333b;--acc:#60a5fa;--ok:#4ade80;--okbg:#12261a;--no:#f87171;--nobg:#2a1515}}
+  :root[data-theme=dark]{--bg:#16181c;--card:#1f2228;--ink:#e6e8eb;--mute:#9aa1ab;--line:#2f333b;--acc:#60a5fa;--ok:#4ade80;--okbg:#12261a;--no:#f87171;--nobg:#2a1515}
+  *{box-sizing:border-box}
+  .head{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:14px 16px;margin:18px 0 12px}
+  .head h2{font-size:15px;margin:0 0 6px}
+  .head .qz{margin:0 0 8px}
+  .head textarea{width:100%;min-height:90px;font:inherit;font-size:14px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+  .model{font-size:14px;margin-top:8px;padding:10px;border-radius:8px;background:var(--okbg)}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px}
+  h1{font-size:16px;margin:0 0 8px}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+  button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+  .stat{font-size:13px;color:var(--mute);margin-top:6px}
+  .bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--acc);width:0}
+  main{max-width:760px;margin:0 auto;padding:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .card.ok{border-color:var(--ok);background:var(--okbg)}
+  .card.no{border-color:var(--no);background:var(--nobg)}
+  .sec{font-size:12px;color:var(--mute);margin-bottom:4px}
+  .q{margin:0 0 10px}
+  .q input{font:inherit;width:9em;max-width:100%;padding:2px 6px;margin:0 2px;border:none;border-bottom:2px solid var(--acc);background:transparent;color:var(--ink);text-align:center;outline:none}
+  .q input.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+  .q input.no{border-color:var(--no);color:var(--no);text-decoration:line-through}
+  .ans{font-size:14px;margin-top:6px}
+  .ans b{color:var(--ok)}
+  .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .empty{text-align:center;color:var(--mute);padding:40px 0}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+</style>
+</head>
+<body>
+<header>
+  <h1>파이썬과 인공지능 기초 · Canvas 퀴즈 주제별 (10~13주차)</h1>
+  <div class="row" id="weeks"></div>
+  <div class="row" style="margin-top:6px">
+    <button id="modeAll" class="on">전체</button>
+    <button id="modeWrong">틀린 문제만</button>
+    <button id="modeLeft">안 푼 문제만</button>
+    <button id="shuffle">섞기</button>
+    <button id="reset">기록 초기화</button>
+  </div>
+  <div class="stat" id="stat"></div>
+  <div class="bar"><i id="barfill"></i></div>
+</header>
+<main id="list"></main>
+<script>
+const DATA = [{"title": "10주차 · 퀴즈① 활성화 함수", "week": 10, "items": [{"n": 1, "q": "입력 신호의 총합이 활성화를 일으키는지 정하는 함수를 ( ? ) 함수라 한다.", "a": ["활성화"]}, {"n": 2, "q": "퍼셉트론은 활성화 함수로 ( ? ) 함수를 쓴다.", "a": ["계단"]}, {"n": 3, "q": "계단 함수를 ( ? ) 함수로 바꾼 것이 \"신경망으로 가는 열쇠\"였다.", "a": ["시그모이드(sigmoid)"]}, {"n": 4, "q": "시그모이드 함수의 식은 `h(x) = 1 / (1 + ( ? ))`이다.", "a": ["exp(−x) (exp(-x), e^-x)"]}, {"n": 5, "q": "기울기 소실 문제를 해결하려고 시그모이드 대신 쓰는 활성화 함수는 ( ? )이다.", "a": ["ReLU(렐루)"]}, {"n": 6, "q": "ReLU에서 x<0 구간의 기울기가 0이 되어 뉴런이 학습되지 않는 문제를 ( ? ) 문제라 한다.", "a": ["Dying ReLU"]}, {"n": 7, "q": "Dying ReLU 문제는 ( ? )를 사용해 해결한다.", "a": ["Leaky ReLU"]}, {"n": 8, "q": "퍼셉트론(선형 이진 분류기)이 풀지 못하는 논리 문제는 ( ? ) 문제이다.", "a": ["XOR"]}, {"n": 9, "q": "XOR 문제는 오차역전파 알고리즘과 ( ? ) 퍼셉트론으로 해결했다.", "a": ["다층"]}], "quiz": "활성화 함수를 예를 들어 간단히 설명하세요.", "model": "활성화 함수는 입력 신호의 총합이 활성화를 일으키는지 정하는 함수다. 예를 들어 퍼셉트론은 계단 함수를 쓰고, 이를 h(x)=1/(1+exp(−x))인 시그모이드 함수로 바꾼 것이 신경망으로 가는 열쇠였다. 기울기 소실 문제를 해결하려고 ReLU를 쓰며, ReLU의 x<0 기울기가 0이 되는 Dying ReLU 문제는 Leaky ReLU로 해결한다."}, {"title": "10주차 · 퀴즈② 출력층", "week": 10, "items": [{"n": 1, "q": "출력층에서 회귀 문제에는 ( ? ) 함수를 쓴다.", "a": ["항등"]}, {"n": 2, "q": "출력층에서 분류 문제에는 ( ? ) 함수를 쓴다.", "a": ["소프트맥스(softmax)"]}, {"n": 3, "q": "소프트맥스 함수의 출력값은 ( ? )~( ? ) 사이이다.", "a": ["0", "1"]}, {"n": 4, "q": "소프트맥스 함수 출력값의 총합은 ( ? )이다.", "a": ["1"]}], "quiz": "출력층 설계를 예를 들어 간단히 설명하세요.", "model": "출력층은 문제 종류에 맞는 활성화 함수를 쓴다. 회귀 문제에는 입력을 그대로 출력하는 항등 함수를, 분류 문제에는 소프트맥스 함수를 쓴다. 소프트맥스의 출력은 0~1 사이이고 총합이 1이므로 각 클래스의 확률로 해석할 수 있다."}, {"title": "10주차 · 퀴즈③ 손실함수", "week": 10, "items": [{"n": 1, "q": "손실함수는 신경망의 학습 결과와 훈련 데이터 ( ? )의 차이를 나타내는 지표이다.", "a": ["레이블(label, 정답)"]}, {"n": 2, "q": "학습은 손실함수 값을 ( ? )하는 W, b를 찾는 것이다.", "a": ["최소화(최소)"]}, {"n": 3, "q": "대표적인 손실함수 두 가지의 약어는 ( ? )와 ( ? )이다.", "a": ["MSE", "CEE"]}, {"n": 4, "q": "MSE의 파이썬 return 식은 `0.5*np.( ? )((y-t)**2)`이다.", "a": ["sum"]}, {"n": 5, "q": "CEE의 파이썬 return 식은 `-np.sum(t*np.( ? )(y+delta))`이다.", "a": ["log"]}, {"n": 6, "q": "계단함수는 미분 기울기가 (0 지점을 빼면) ( ? )이라서 W, b를 업데이트할 수 없다.", "a": ["0"]}, {"n": 7, "q": "시그모이드는 기울기가 0이 되지 않으므로 신경망 학습이 ( ? ).", "a": ["된다(가능하다)"]}, {"n": 8, "q": "섀넌 엔트로피에서 사건의 발생 확률이 ( ? )수록 정보량이 크다.", "a": ["낮을(작을)"]}], "quiz": "손실함수를 예를 들어 간단히 설명하세요.", "model": "손실함수는 신경망의 학습 결과와 훈련 데이터 레이블의 차이를 나타내는 지표로, 이 값을 최소화하는 W, b를 찾는 것이 학습이다. 예를 들어 평균 제곱 오차 MSE는 0.5*np.sum((y-t)**2), 교차 엔트로피 오차 CEE는 -np.sum(t*np.log(y+delta))로 계산한다. 계단함수는 기울기가 0이라 W, b를 업데이트할 수 없어서 시그모이드처럼 기울기가 0이 되지 않는 함수를 쓴다."}, {"title": "11주차 · 퀴즈① 오류역전파법", "week": 11, "items": [{"n": 1, "q": "오차역전파법은 가중치 W의 ( ? )를 효율적으로 계산하는 방법이다.", "a": ["기울기(gradient)"]}, {"n": 2, "q": "수치미분은 계산 ( ? )이 오래 걸린다는 단점이 있다.", "a": ["시간"]}, {"n": 3, "q": "오차역전파법의 바탕이 되는 미분 법칙은 ( ? )이다.", "a": ["연쇄법칙(chain rule)"]}, {"n": 4, "q": "덧셈 노드의 역전파에서는 상류 값을 ( ? ) 하류로 전달한다.", "a": ["그대로(×1)"]}, {"n": 5, "q": "z = x × y, x=10, y=5, 상류 미분값이 1.3일 때 ∂L/∂x = ( ? )이다.", "a": ["6.5"]}, {"n": 6, "q": "같은 조건에서 ∂L/∂y = ( ? )이다.", "a": ["13"]}, {"n": 7, "q": "곱셈 노드는 입력을 서로 ( ? ) 상류 값에 곱한다.", "a": ["바꿔서(바꿔, 교차해)"]}, {"n": 8, "q": "역전파가 출력층에서 입력층으로 갈수록 기울기가 점점 작아져 학습이 안 되는 문제를 기울기 ( ? ) 문제라 한다.", "a": ["소실(Vanishing)"]}], "quiz": "오류(오차)역전파법을 예를 들어 간단히 설명하세요.", "model": "오차역전파법은 연쇄법칙을 이용해 출력층에서 입력층 방향으로 미분값을 전달하며 가중치 W의 기울기를 효율적으로 계산하는 방법으로, 계산 시간이 오래 걸리는 수치미분보다 빠르다. 예를 들어 덧셈 노드는 상류 값을 그대로 전달하고, 곱셈 노드 z=x×y(x=10, y=5)에 상류 값 1.3이 오면 입력을 서로 바꿔 곱해 ∂L/∂x=1.3×5=6.5, ∂L/∂y=1.3×10=13이 된다."}, {"title": "11주차 · 퀴즈② EMA 알고리즘", "week": 11, "items": [{"n": 1, "q": "SGD의 단점은 ( ? )(oscillation, shooting) 문제와 local minimum으로 수렴하는 문제이다.", "a": ["진동"]}, {"n": 2, "q": "경사 하강법에 관성(가속도)을 더한 갱신 방법은 ( ? )이다.", "a": ["모멘텀(Momentum)"]}, {"n": 3, "q": "모멘텀 갱신식은 `v ← αv − η·∂L/∂W`, `W ← W + ( ? )`이다.", "a": ["v"]}, {"n": 4, "q": "AdaGrad는 기울기가 ( ? ) 매개변수일수록 학습률을 작게 한다.", "a": ["큰"]}, {"n": 5, "q": "EMA의 풀네임은 Exponential Moving ( ? )이다.", "a": ["Average"]}, {"n": 6, "q": "EMA를 우리말로 ( ? ) 이동 평균이라 한다.", "a": ["지수"]}, {"n": 7, "q": "EMA 식은 `x[n] = α·x[n−1] + ( ? )·y[n]`이다.", "a": ["(1−α) (1-α)"]}, {"n": 8, "q": "EMA에서 α가 커지면 평균에 반영되는 윈도우 크기가 커져서 곡선이 ( ? ).", "a": ["부드러워진다(매끄러워진다)"]}, {"n": 9, "q": "α = 0.9이면 약 ( ? )개 데이터의 이동평균과 비슷하다.", "a": ["10"]}, {"n": 10, "q": "Adam은 EMA 기반 ( ? )과 RMSprop을 합친 것이다.", "a": ["모멘텀(Momentum)"]}], "quiz": "EMA 알고리즘을 예를 들어 간단히 설명하세요.", "model": "EMA(Exponential Moving Average, 지수 이동 평균)는 x[n] = α·x[n−1] + (1−α)·y[n]처럼 이전 평균에 새 값을 일정 비율로 섞어, 최근 값에 더 큰 가중을 주는 평균이다. α가 커지면 반영되는 윈도우가 커져 곡선이 부드러워지며, 예를 들어 α=0.9이면 약 10개 데이터의 이동평균과 비슷하다. Adam은 이 EMA를 이용한 모멘텀과 RMSprop을 합친 옵티마이저다."}, {"title": "11주차 · 퀴즈③ CNN 알고리즘 (학습 기술·합성곱)", "week": 11, "items": [{"n": 1, "q": "시그모이드나 tanh를 쓸 때는 ( ? ) 초기값을 쓴다.", "a": ["Xavier"]}, {"n": 2, "q": "ReLU를 쓸 때는 ( ? ) 초기값을 쓴다.", "a": ["He"]}, {"n": 3, "q": "훈련 데이터에만 맞춰져서 시험 데이터에 잘 적용되지 않는 문제를 ( ? )이라 한다.", "a": ["오버피팅(과적합, overfitting)"]}, {"n": 4, "q": "오버피팅을 막는 방법 두 가지는 가중치 ( ? )와 드롭아웃이다.", "a": ["감소(weight decay)"]}, {"n": 5, "q": "드롭아웃은 훈련 때 은닉층 뉴런을 ( ? ) 삭제한다.", "a": ["무작위로(랜덤으로)"]}, {"n": 6, "q": "드롭아웃은 시험 때 ( ? ) 뉴런이 동작한다.", "a": ["모든"]}, {"n": 7, "q": "완전연결(Affine) 계층은 (1,28,28) 이미지를 ( ? ) 1차원으로 바꿔 이미지의 형상을 이해하지 못한다.", "a": ["(784,1) (784)"]}, {"n": 8, "q": "그래서 형상을 유지하는 ( ? ) 계층을 쓴다.", "a": ["합성곱(Convolution)"]}], "quiz": "CNN 알고리즘을 예를 들어 간단히 설명하세요.", "model": "CNN은 이미지의 형상을 유지하는 합성곱 계층으로 특징을 뽑는 신경망이다. 완전연결(Affine) 계층은 (1,28,28) 이미지를 (784,1) 1차원으로 펼쳐 이미지의 형상을 이해하지 못하기 때문에 CNN은 합성곱 계층을 쓴다. 학습할 때는 시그모이드·tanh엔 Xavier, ReLU엔 He 초기값을 쓰고, 오버피팅은 가중치 감소와 드롭아웃(훈련 때 뉴런을 무작위로 삭제, 시험 때는 모두 동작)으로 막는다."}, {"title": "12주차 · 퀴즈① CNN 알고리즘 (패딩·스트라이드·풀링)", "week": 12, "items": [{"n": 1, "q": "합성곱 전에 주변을 0으로 채우는 것을 ( ? )이라 한다.", "a": ["패딩(padding)"]}, {"n": 2, "q": "필터를 적용하는 위치의 간격을 ( ? )라 한다.", "a": ["스트라이드(stride)"]}, {"n": 3, "q": "세로·가로 방향의 공간을 줄이는 연산을 ( ? )이라 한다.", "a": ["풀링(pooling)"]}, {"n": 4, "q": "값 31, 15, 0, 100에 평균 풀링을 하면 결과는 ( ? )이다.", "a": ["36.5"]}, {"n": 5, "q": "같은 값에 최대 풀링을 하면 결과는 ( ? )이다.", "a": ["100"]}, {"n": 6, "q": "3채널(RGB) 데이터는 채널마다 입력과 필터를 합성곱한 뒤 그 결과를 ( ? ).", "a": ["더한다(합한다)"]}, {"n": 7, "q": "3차원 입력을 2차원 행렬로 펼쳐 합성곱이나 풀링을 하게 해 주는 함수는 ( ? )이다.", "a": ["im2col"]}, {"n": 8, "q": "im2col은 image to ( ? )의 줄임말이다.", "a": ["column"]}], "quiz": "CNN의 패딩, 스트라이드, 풀링을 예를 들어 간단히 설명하세요.", "model": "패딩은 합성곱 전에 입력 주변을 0으로 채우는 것이고, 스트라이드는 필터를 적용하는 위치의 간격이다. 풀링은 세로·가로 공간을 줄이는 연산으로, 예를 들어 31, 15, 0, 100에 평균 풀링을 하면 (31+15+0+100)/4 = 36.5가 된다. RGB 3채널은 채널마다 합성곱한 결과를 더하며, im2col로 3차원 입력을 2차원 행렬로 펼쳐 계산한다."}, {"title": "12주차 · 퀴즈② BERT와 GPT", "week": 12, "items": [{"n": 1, "q": "Transformer를 처음 소개한 논문 제목은 \"Attention Is All You ( ? )\"이다.", "a": ["Need"]}, {"n": 2, "q": "이 논문은 ( ? )이 ( ? )년에 발표했다.", "a": ["구글(Google)", "2017"]}, {"n": 3, "q": "Transformer의 핵심 개념 세 가지는 Self-Attention, ( ? ) Attention, Positional Encoding이다.", "a": ["Multi-Head(멀티헤드)"]}, {"n": 4, "q": "Attention score는 ( ? )와 Key 사이의 유사도이다.", "a": ["Query(쿼리, Q)"]}, {"n": 5, "q": "Q와 K의 유사도에 따라 ( ? )를 가져온다.", "a": ["V(Value, 값)"]}, {"n": 6, "q": "BERT의 풀네임은 ( ? ) Encoder Representations from Transformers이다.", "a": ["Bidirectional"]}, {"n": 7, "q": "BERT는 Transformer의 ( ? )만 쓴다.", "a": ["Encoder(인코더)"]}, {"n": 8, "q": "BERT의 적용 분야는 텍스트 분류, 질의응답, ( ? ) 인식(NER), 문장 유사도이다.", "a": ["개체명"]}, {"n": 9, "q": "GPT의 풀네임은 Generative ( ? ) Transformer이다.", "a": ["Pre-trained"]}, {"n": 10, "q": "GPT는 Transformer의 ( ? )만 쓰며 OpenAI가 만들었다.", "a": ["Decoder(디코더)"]}], "quiz": "BERT와 GPT를 비교해 간단히 설명하세요.", "model": "둘 다 2017년 구글의 \"Attention Is All You Need\"에서 소개된 Transformer(Self-Attention, Multi-Head Attention, Positional Encoding)를 바탕으로 한다. BERT(Bidirectional Encoder Representations from Transformers)는 구글이 2018년에 만든 모델로 Encoder만 써서 텍스트 분류, 질의응답, 개체명 인식, 문장 유사도에 쓰인다. GPT(Generative Pre-trained Transformer)는 OpenAI의 모델로 Decoder만 써서 문장을 생성한다."}, {"title": "12주차 · 퀴즈③ 생성형 AI", "week": 12, "items": [{"n": 1, "q": "생성형 AI는 텍스트, 이미지, 오디오, 비디오 같은 새 ( ? )를 만드는 AI이다.", "a": ["콘텐츠"]}, {"n": 2, "q": "기존 AI는 데이터 분석과 ( ? ) 인식에 집중했다.", "a": ["패턴"]}, {"n": 3, "q": "OpenAI가 만든, 텍스트로 이미지를 만드는 모델은 ( ? )이다.", "a": ["DALL-E (달리, DALLE)"]}, {"n": 4, "q": "Stability AI가 만든 이미지 생성 모델은 ( ? )이다.", "a": ["Stable Diffusion(스테이블 디퓨전)"]}, {"n": 5, "q": "Meta가 만든 오픈소스 LLM은 ( ? )이다.", "a": ["Llama(라마)"]}, {"n": 6, "q": "LLM이 존재하지 않는 사실을 그럴듯하게 만들어 내는 것을 ( ? )이라 한다.", "a": ["환각(Hallucination)"]}, {"n": 7, "q": "LLM의 한계를 극복하는 기술로 PPT에 나온 검색 증강 생성의 약어는 ( ? )이다.", "a": ["RAG"]}], "quiz": "생성형 AI를 예를 들어 간단히 설명하세요.", "model": "생성형 AI는 텍스트, 이미지, 오디오, 비디오 같은 새 콘텐츠를 만드는 AI로, 데이터 분석과 패턴 인식에 집중한 기존 AI와 달리 창의적인 결과물을 만든다. 예를 들어 OpenAI의 DALL-E, Stability AI의 Stable Diffusion은 텍스트로 이미지를 만들고, Meta의 Llama는 오픈소스 LLM이다. LLM은 존재하지 않는 사실을 그럴듯하게 만드는 환각 같은 한계가 있으며, 검색 증강 생성(RAG)으로 극복한다."}, {"title": "13주차 · 퀴즈① RLHF", "week": 13, "items": [{"n": 1, "q": "RLHF의 풀네임은 Reinforcement Learning from ( ? ) Feedback이다.", "a": ["Human"]}, {"n": 2, "q": "RLHF 1단계는 언어 모델 ( ? )이다.", "a": ["사전학습(pre-training)"]}, {"n": 3, "q": "RLHF 2단계는 ( ? ) 모델(Reward Model) 학습용 데이터 수집과 학습이다.", "a": ["보상(Reward)"]}, {"n": 4, "q": "RLHF 3단계는 ( ? )으로 언어 모델을 fine-tuning하는 것이다.", "a": ["강화학습"]}, {"n": 5, "q": "RLHF 데이터를 모으기 어려운 이유는 사람이 직접 라벨을 다는 ( ? )이 비싸기 때문이다.", "a": ["비용(human annotation)"]}, {"n": 6, "q": "GPT의 학습 두 단계는 사전학습(Pre-training)과 ( ? )이다.", "a": ["미세조정(Fine-tuning, 파인튜닝)"]}, {"n": 7, "q": "사전학습에서는 다음 ( ? )를 예측한다.", "a": ["단어(토큰)"]}, {"n": 8, "q": "사전학습의 손실 함수는 ( ? ) Loss이다.", "a": ["Cross-Entropy(교차 엔트로피)"]}, {"n": 9, "q": "GPT-2의 파라미터 수는 ( ? )개, GPT-3는 ( ? )개이다.", "a": ["15억", "1750억(1,750억, 175B)"]}, {"n": 10, "q": "추가 학습 없이 작업을 수행하는 것은 ( ? )-shot이다.", "a": ["Zero"]}, {"n": 11, "q": "예제 몇 개로 작업을 수행하는 것은 ( ? )-shot이다.", "a": ["Few"]}], "quiz": "RLHF를 간단히 설명하세요.", "model": "RLHF(Reinforcement Learning from Human Feedback)는 사람의 피드백으로 언어 모델을 강화학습시키는 방법이다. ① 언어 모델을 사전학습하고 → ② 사람이 매긴 평가로 보상 모델(Reward Model)용 데이터를 모아 학습한 뒤 → ③ 그 보상으로 강화학습해 언어 모델을 fine-tuning한다. 사람이 직접 라벨을 다는 비용이 비싸 데이터를 모으기 어렵다는 한계가 있다."}, {"title": "13주차 · 퀴즈② ANI, AGI, ASI", "week": 13, "items": [{"n": 1, "q": "ANI의 풀네임은 Artificial ( ? ) Intelligence이다.", "a": ["Narrow"]}, {"n": 2, "q": "ANI는 특정 작업만 하며, 현재 존재하는 ( ? )한 AI이다.", "a": ["유일"]}, {"n": 3, "q": "AGI의 풀네임은 Artificial ( ? ) Intelligence이다.", "a": ["General"]}, {"n": 4, "q": "AGI는 ( ? ) 수준의 범용 지능으로 아직 연구 단계이다.", "a": ["인간"]}, {"n": 5, "q": "ASI의 풀네임은 Artificial ( ? ) Intelligence이다.", "a": ["Super"]}, {"n": 6, "q": "ANI는 ( ? ) AI, AGI는 강한 AI라고도 한다.", "a": ["약한"]}, {"n": 7, "q": "기능 기반 AI 분류 네 가지는 반응형 기계, 제한적 기억, ( ? ) 이론, 자각형 AI이다.", "a": ["마음"]}, {"n": 8, "q": "IBM 딥 블루는 ( ? ) 기계에 속한다.", "a": ["반응형"]}, {"n": 9, "q": "AI의 의사결정 과정을 투명하게 만들어 신뢰성을 높이는 AI의 약어는 ( ? )이다.", "a": ["XAI"]}, {"n": 10, "q": "Gemini의 핵심 특징으로 여러 형태의 데이터를 함께 처리하는 학습 방식은 ( ? ) 학습이다.", "a": ["멀티모달(Multimodal)"]}, {"n": 11, "q": "구글의 AGI 레벨 구분에서 레벨 ( ? )를 넘는 현존 AI 모델은 없다고 결론 내렸다.", "a": ["2"]}], "quiz": "ANI, AGI, ASI를 예를 들어 간단히 설명하세요.", "model": "인공지능은 능력에 따라 셋으로 나뉜다. ANI(Artificial Narrow Intelligence, 약한 AI)는 특정 작업만 하며 현재 존재하는 유일한 AI다. AGI(Artificial General Intelligence, 강한 AI)는 인간 수준의 범용 지능으로 아직 연구 단계이고, ASI(Artificial Super Intelligence)는 인간의 모든 능력을 넘어서는 AI다. 구글의 AGI 레벨 구분에 따르면 레벨 2를 넘는 현존 AI 모델은 없다."}, {"title": "13주차 · 퀴즈③ cuda (14주차 「GPU 개요」 슬라이드)", "week": 13, "items": [{"n": 1, "q": "CUDA의 풀네임은 Compute Unified ( ? ) Architecture이다.", "a": ["Device"]}, {"n": 2, "q": "CUDA는 NVIDIA가 ( ? )년에 내놓은 범용 GPU 컴퓨팅 플랫폼이다.", "a": ["2006"]}, {"n": 3, "q": "CPU는 소수의 강력한 코어로 ( ? ) 처리, GPU는 수천 개의 작은 코어로 병렬 처리한다.", "a": ["순차(직렬)"]}, {"n": 4, "q": "GPU의 기본 연산 단위를 ( ? ) 코어라 한다.", "a": ["CUDA"]}, {"n": 5, "q": "CUDA 코어 수십~수백 개를 묶은 단위를 ( ? )라 한다.", "a": ["SM"]}, {"n": 6, "q": "CUDA 구조는 그리드(Grid) → ( ? ) → 스레드(Thread)이다.", "a": ["블록(Block)"]}, {"n": 7, "q": "블록은 SM에 할당되고, 스레드는 ( ? ) 코어에서 실행된다.", "a": ["CUDA"]}, {"n": 8, "q": "GPU 전용 고속 메모리를 ( ? )이라 한다.", "a": ["VRAM"]}, {"n": 9, "q": "칩을 쌓아 대역폭을 키운 AI·서버용 메모리를 ( ? )이라 한다.", "a": ["HBM"]}, {"n": 10, "q": "1초에 하는 부동소수점 연산 횟수를 ( ? )라 한다.", "a": ["FLOPS"]}], "quiz": "CUDA를 예를 들어 간단히 설명하세요.", "model": "CUDA(Compute Unified Device Architecture)는 NVIDIA가 2006년에 내놓은, GPU를 그래픽뿐 아니라 범용 병렬 계산에 쓰게 해 주는 플랫폼이다. CPU가 소수의 강력한 코어로 순차 처리한다면, GPU는 수천 개의 CUDA 코어(이를 묶은 SM)로 병렬 처리한다. CUDA는 그리드 → 블록(SM에 할당) → 스레드(CUDA 코어에서 실행) 구조로 작업을 나누며, 딥러닝의 행렬 연산을 동시에 처리해 학습을 빠르게 한다."}];
+const KEY = "py-ai-quiztopic-10-13";
+let rec = {}; try { rec = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { rec = {}; } // id -> "ok" | "no"
+let week = 0, mode = "all", order = null;
+
+const all = [], SEC = {};
+DATA.forEach(s => SEC[s.title] = s);
+DATA.forEach(s => s.items.forEach(it => all.push({id: s.title + "#" + it.n, sec: s.title, week: s.week, ...it})));
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch(e) {} }
+function esc(t){ return t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function fmt(t){ return esc(t).replace(/`([^`]+)`/g, "<code>$1</code>"); }
+
+function norm(s){
+  return s.toLowerCase().replace(/[−–]/g,"-").replace(/[`'"“”‘’\s,.·]/g,"").replace(/[()（）]/g,"");
+}
+function variants(a){
+  const v = new Set([a]);
+  const base = a.replace(/\s*\([^)]*\)\s*/g, " ").trim();
+  if (base) v.add(base);
+  (a.match(/\(([^)]*)\)/g) || []).forEach(p => p.slice(1,-1).split(/,|\//).forEach(x => x.trim() && v.add(x.trim())));
+  a.split(/[\/]/).forEach(x => x.trim() && v.add(x.trim()));
+  return [...v].map(norm).filter(Boolean);
+}
+function match(user, a){
+  const u = norm(user); if (!u) return false;
+  return variants(a).some(x => x === u || (u.length >= 2 && x.length >= 2 && (x.includes(u) && u.length >= x.length * 0.6)));
+}
+
+function visible(){
+  let L = all.filter(q => !week || q.week === week);
+  if (mode === "wrong") L = L.filter(q => rec[q.id] === "no");
+  if (mode === "left") L = L.filter(q => !rec[q.id]);
+  if (order) L = L.slice().sort((a,b) => order[a.id] - order[b.id]);
+  return L;
+}
+
+function render(){
+  const L = visible(), box = document.getElementById("list");
+  box.innerHTML = "";
+  if (!L.length){ box.innerHTML = '<div class="empty">' + (mode==="wrong" ? "틀린 문제가 없습니다 👏" : "해당하는 문제가 없습니다") + "</div>"; }
+  let last = null;
+  L.forEach(q => {
+    if (!order && q.sec !== last) {
+      last = q.sec; const s = SEC[q.sec];
+      if (s && s.quiz) {
+        const h = document.createElement("div"); h.className = "head";
+        const dk = KEY + ":draft:" + q.sec;
+        h.innerHTML = `<h2>${esc(q.sec)}</h2><p class="qz">${fmt(s.quiz)}</p>
+          <textarea placeholder="빈칸을 다 푼 뒤, 퀴즈 답안을 직접 2~3문장으로 써 보세요 (자동 저장)"></textarea>
+          <div class="acts" style="margin-top:6px"><button class="mb">모범 답안 보기</button></div><div class="model" hidden>${fmt(s.model)}</div>`;
+        const ta = h.querySelector("textarea");
+        try { ta.value = localStorage.getItem(dk) || ""; } catch(e) {}
+        ta.addEventListener("input", () => { try { localStorage.setItem(dk, ta.value); } catch(e) {} });
+        h.querySelector(".mb").onclick = () => { const m = h.querySelector(".model"); m.hidden = !m.hidden; };
+        box.appendChild(h);
+      }
+    }
+    const c = document.createElement("div"); c.className = "card";
+    let i = 0;
+    const html = fmt(q.q).replace(/\( \? \)/g, () => `<input data-i="${i++}" autocomplete="off" aria-label="빈칸 ${i}">`);
+    c.innerHTML = `<div class="sec">${esc(q.sec)} · ${q.n}번</div><p class="q">${html}</p>
+      <div class="acts"><button class="pri chk">확인</button><button class="show">정답 보기</button><button class="mark" hidden>맞은 걸로 처리</button></div>
+      <div class="ans" hidden></div>`;
+    const ins = [...c.querySelectorAll("input")];
+    const ansBox = c.querySelector(".ans"), mark = c.querySelector(".mark");
+    const reveal = () => { ansBox.hidden = false; ansBox.innerHTML = "정답: " + q.a.map(a => "<b>" + fmt(a) + "</b>").join(" / "); };
+    const setRes = r => { rec[q.id] = r; save(); c.className = "card " + r; mark.hidden = r !== "no"; stat(); };
+    c.querySelector(".chk").onclick = () => {
+      let ok = true;
+      ins.forEach((el, k) => { const good = match(el.value, q.a[k] ?? q.a[0]); el.className = good ? "ok" : "no"; ok = ok && good; });
+      reveal(); setRes(ok ? "ok" : "no");
+    };
+    c.querySelector(".show").onclick = () => { reveal(); if (!rec[q.id]) setRes("no"); };
+    mark.onclick = () => { ins.forEach(el => el.className = "ok"); setRes("ok"); };
+    ins.forEach((el, k) => el.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      if (k < ins.length - 1) ins[k+1].focus(); else c.querySelector(".chk").click();
+    }));
+    if (rec[q.id]) c.className = "card " + rec[q.id];
+    box.appendChild(c);
+  });
+  stat();
+}
+
+function stat(){
+  const L = all.filter(q => !week || q.week === week);
+  const ok = L.filter(q => rec[q.id] === "ok").length, no = L.filter(q => rec[q.id] === "no").length;
+  document.getElementById("stat").textContent = `${week ? week + "주차" : "전체"} ${L.length}문항 · 맞음 ${ok} · 틀림 ${no} · 남음 ${L.length - ok - no}` + (ok + no ? ` · 정답률 ${Math.round(ok * 100 / (ok + no))}%` : "");
+  document.getElementById("barfill").style.width = (L.length ? (ok + no) * 100 / L.length : 0) + "%";
+}
+
+const W = document.getElementById("weeks");
+[0,10,11,12,13].forEach(w => {
+  const b = document.createElement("button"); b.textContent = w ? w + "주차" : "전체 주차";
+  if (!w) b.className = "on";
+  b.onclick = () => { week = w; [...W.children].forEach(x => x.classList.remove("on")); b.classList.add("on"); render(); window.scrollTo(0,0); };
+  W.appendChild(b);
+});
+const modes = {modeAll:"all", modeWrong:"wrong", modeLeft:"left"};
+Object.keys(modes).forEach(id => document.getElementById(id).onclick = e => {
+  mode = modes[id]; Object.keys(modes).forEach(x => document.getElementById(x).classList.remove("on")); e.target.classList.add("on"); render(); window.scrollTo(0,0);
+});
+document.getElementById("shuffle").onclick = e => {
+  if (order){ order = null; e.target.classList.remove("on"); }
+  else { order = {}; all.forEach(q => order[q.id] = Math.random()); e.target.classList.add("on"); }
+  render();
+};
+document.getElementById("reset").onclick = () => { rec = {}; save(); render(); };
+render();
+</script>
+</body>
+</html>
