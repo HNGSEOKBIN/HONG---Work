@@ -11,6 +11,8 @@ Claude Code 세션에서 만든 자료를 한곳에 모았습니다.
 | [관세법_FTA_핵심노트.md](관세법_FTA_핵심노트.md) | 올려 주신 관세법·FTA PDF 정리 (주제 C1–C12) |
 | [모의문제_40문항_정답해설.md](모의문제_40문항_정답해설.md) | 4개 세트, 40문항. 앞부분은 문제, 뒷부분은 정답·해설 |
 | [무역영어_기출_단어장.md](무역영어_기출_단어장.md) | 2025년 62·63회 기출에서 뽑은 무역영어 표현 131개 |
+| [무역계약_운송_보험_핵심노트.md](무역계약_운송_보험_핵심노트.md) | 보충: CISG, Incoterms 2020, 해상운송·B/L·운송조약, 해상보험(ICC A/B/C), 클레임·중재 (K1–K10) |
+| [무역규범_추심_핵심노트.md](무역규범_추심_핵심노트.md) | 보충: 대외무역법, 전략물자, 원산지표시, 외국환거래법, 추심 URC 522, 기타 ICC 규칙 (R1–R6) |
 
 문제 생성 스킬 원본은 [`.claude/skills/trade-exam-generator/`](../../.claude/skills/trade-exam-generator/SKILL.md)에 있습니다.
 
@@ -52,6 +54,11 @@ Claude Code 세션에서 만든 자료를 한곳에 모았습니다.
    - 신용조회 회신
    - Incoterms CIP
 
+9. **보충 개념 정리.** 올려 주신 PDF에 없던 시험 범위를 공개된 국제규칙과 법령을 바탕으로 정리해 스킬에 넣었습니다. 이제 이 범위로도 문제를 만들 수 있습니다.
+   - 무역계약: CISG, Incoterms 2020, 해상운송, 해상보험, 중재
+   - 무역규범: 대외무역법, 외국환거래법, 추심
+   - 개정이 잦은 수치에는 ⚠ 표시를 하고 출제에서 뺐습니다.
+
 ## 모의문제 세트 구성
 
 | 세트 | 문항 | 범위 |
@@ -67,3 +74,4 @@ Claude Code 세션에서 만든 자료를 한곳에 모았습니다.
 - Add customs law and FTA notes to trade-exam-generator skill
 - Add trade English vocabulary from 62nd and 63rd exams
 - Add session record and study materials as markdown (이 폴더)
+- Add trade contract and trade regulation supplementary notes
