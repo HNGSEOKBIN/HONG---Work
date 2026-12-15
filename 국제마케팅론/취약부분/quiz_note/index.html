@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복습노트 단답형 문제</title>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 시험 전날, 직접 쓴 복습노트를 손으로 다시 떠올리는 단답형 점검지
+   IDEA: 다섯 단원이 뒤섞여 나오고, 단원별 성적 막대가 쌓여 약점이 드러난다
+   PICTURE: 상단 단원별 막대(정답/시도) + 단원 칩 필터 + 문제 카드, 풀면 근거 슬라이드
+   COLOUR and TYPE: 흰 종이, 먹색, OMR 빨강. Gothic A1 800 + Noto Sans KR
+   LAYOUT: 머리말 → 단원 막대 → 칩 → 진행 점 → 카드. 600px 이하 한 줄 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#141417);--paper:light-dark(#fbf8f6,#1d1d22);--ink:light-dark(#1b1b1f,#ececf0);
+--mute:light-dark(#6b6b74,#9c9ca6);--line:light-dark(#ead9d6,#3a3036);--red:light-dark(#d6332b,#ff6a5f);
+--redbg:light-dark(#fdecea,#3a1f1e);--okbg:light-dark(#eef0f4,#2a2b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1{font-family:"Gothic A1","Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 64px}
+header{border-bottom:3px solid var(--red);padding-bottom:16px;margin-bottom:18px}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 0}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.bar{font-size:13px}
+.bar b{display:flex;justify-content:space-between;font-weight:700}
+.bar b span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px;display:flex}
+.track i{display:block;height:100%}.track i.o{background:var(--ink)}.track i.x{background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{min-height:36px;padding:0 14px;border-radius:18px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.dots button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;border:1.5px solid var(--red);color:var(--red);background:transparent;font-size:11px}
+.dots button.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dots button.no{background:var(--red);color:#fff}
+.dots button.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.qh{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;margin-bottom:8px}
+.tag{color:var(--red);font-weight:700}
+.qt{font-size:18px;font-weight:500;margin:0 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.n{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:12px;margin-top:1px}
+.tf{grid-template-columns:1fr 1fr}.tf button{justify-content:center;font-size:20px;font-weight:800;min-height:64px}
+.opts button.right{border-color:var(--ink);background:var(--okbg)}
+.opts button.wrong{border-color:var(--red);background:var(--redbg)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--redbg)}
+.fb strong{display:block;font-family:"Gothic A1";font-size:18px;margin-bottom:4px}
+.fb.no strong{color:var(--red)}
+.trap{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:1px 8px}
+figure{margin:14px 0 0}figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.sa{display:flex;gap:8px}.sa input{flex:1;font:inherit;font-size:17px;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}.sa input:focus{outline:3px solid var(--red);outline-offset:1px}
+.own{margin-top:10px;width:100%;font-size:14px;min-height:40px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.end{text-align:center;padding:28px 10px}
+.big{font-family:"Gothic A1";font-weight:800;font-size:clamp(48px,10vw,72px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.list{margin-top:20px;text-align:left;display:grid;gap:8px}
+.list div{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.list b{color:var(--red)}
+@media(max-width:600px){.bars{gap:5px}.bar{font-size:11px}.qt{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>복습노트 단답형 문제</h1>
+  <p class="sub">직접 정리한 복습노트로만 만든 단답형 44문항이에요. 여러 개를 쓰는 문제는 쉼표로 구분해 입력하면 항목별로 채점해요. 띄어쓰기·괄호는 무시하고, 표현이 달라 오답이 나오면 '정답 인정'을 누르세요. 단답형은 띄어쓰기·괄호·영문 표기를 무시하고 채점하고, 표현이 달라 오답 처리되면 '정답 인정'을 누르면 돼요. 풀면 근거가 되는 강의안 슬라이드가 바로 아래 보여요.</p>
+</header>
+<div class="bars" id="bars"></div>
+<div class="chips" id="chips"></div>
+<div class="dots" id="dots"></div>
+<div class="card" id="card"></div>
+</div>
+<script>
+{
+const Q=[
+ {ch:8,t:"sa",s:8,q:"Buy American Act처럼 국내기업으로부터 제품·서비스를 구매하도록 요구하는 비관세장벽은?",a:"차별적 조달정책",acc:["차별적조달정책","차별적 조달","discriminatory procurement policy"],e:"= 국내기업 구매 요구. Fly American Act도 같은 유형."},
+ {ch:8,t:"sa",s:17,q:"직접 마케팅 관리에는 소비자 직접 판매 말고도 어떤 유통 방법이 포함되는가? (1개)",a:"현지 자회사 설립을 통한 유통 / 현지 도매상 판매 / 현지 소매상 판매 중 1개",m:{n:1,items:[["자회사","해외법인","해외 법인","법인"],["도매상","도매"],["소매상","소매"]]},e:"그래서 '직접 마케팅 관리 = 소비자 직판만'은 틀린 문장."},
+
+ {ch:9,t:"sa",s:14,q:"현지에 공장 등 생산시설을 새로 지어 진출하는 투자 방식은?",a:"신설투자",acc:["신설 투자","그린필드","greenfield","greenfield investment"],e:"현대 조지아, 혼다 인디애나, BMW 사우스캐롤라이나."},
+ {ch:9,t:"sa",s:13,q:"해외 기업 지분을 100% 보유해 완전한 통제권을 갖는 형태는?",a:"완전 소유",acc:["완전소유","100% 소유","완전 소유권"],e:"종류: 신설투자, 인수합병."},
+ {ch:9,t:"sa",s:10,q:"합작투자는 파트너와 소유권을 공유하여 무엇을 하는가?",a:"새로운 법인을 신설",acc:["새로운 법인 신설","새 법인 신설","법인 신설","새로운 법인 설립","새 법인 설립","신규 법인 설립","법인 설립","새로운 법인"],e:"기존 기업을 사는 건 인수."},
+ {ch:9,t:"sa",s:6,q:"시장이 작아 큰 투자가 어려울 때도 적은 자원으로 빠르게 진입할 수 있는 특수 라이선싱 계약은?",a:"계약생산",acc:["계약생산방식","계약 생산","계약 생산 방식","contract manufacturing"],e:"단점: 저임금·비인간적 공장이면 공개 비판."},
+ {ch:9,t:"sa",s:34,q:"소수 국가에 집중하되 그 안의 많은 세분시장을 공략하는 시장확장전략은? (정식 명칭)",a:"국가 집중화와 시장 다각화",acc:["국가집중화와 시장다각화","국가 집중화 시장 다각화","국가집중화 시장다각화"],e:"2번 전략. 유럽에서 확장한 유럽기업, 미국에서 다각화한 미국기업."},
+ {ch:9,t:"sa",s:35,q:"한 제품으로 세계시장을 공략하는 '고전적인 글로벌 전략'은? (정식 명칭)",a:"국가 다각화와 시장 집중화",acc:["국가다각화와 시장집중화","국가 다각화 시장 집중화","국가다각화 시장집중화"],e:"3번 전략. 누적 물량 ↑ → 비용 ↓ → 경쟁우위."},
+ {ch:9,t:"sa",s:35,q:"다국적 범위에서 다양한 사업부서가 여러 소비자·사업부문에 제품과 서비스를 제공하는 시장확장전략은?",a:"글로벌 다각화",acc:["국가와 시장 다각화","국가 다각화와 시장 다각화","글로벌다각화"],e:"4번 전략. 1번은 좁은 집중화(국가와 시장 집중화)."},
+ {ch:9,t:"sa",s:20,q:"GSP의 다섯 가지 속성 중: 파트너 관계는 수직적이 아닌 ( )적 관계로 구성된다.",a:"수평",acc:["수평적","수평적 관계","수평 관계"],e:"기술 공유·자원 공동 이용 + 파트너 간 자원의 지속적 이전."},
+ {ch:9,t:"sa",s:20,q:"GSP 참가기업이 파트너십에서 제외된 시장에서 경쟁할 때 유지하는 것은?",a:"국가적·이념적 정체성",acc:["국가적 이념적 정체성","국가적 정체성","이념적 정체성","국가적이념적정체성","정체성"],e:"GSP 다섯 번째 속성."},
+ {ch:9,t:"sa",s:21,q:"전략적 제휴의 지배구조에서 규범이 되어야 하는 두 가지는?",a:"토론, 합의",m:{n:2,items:[["토론"],["합의"]]},e:"파트너는 서로를 평등하게 봐야 해요. '큰 파트너가 주도' = X."},
+ {ch:9,t:"sa",s:27,q:"수평적 게이레츠 '빅6' 중 3개를 쓰시오.",a:"미쓰이, 미쓰비시, 스미토모, 푸요, 산와, DKB 중 3개",m:{n:3,items:[["미쓰이","미츠이","mitsui"],["미쓰비시","미츠비시","미쯔비시","mitsubishi"],["스미토모","sumitomo"],["푸요","후요","fuyo"],["산와","sanwa"],["dkb","다이이치"]]},e:"주거래 은행 중심의 수평적 지분 공유."},
+ {ch:9,t:"sa",s:28,q:"수직적 게이레츠의 대표 사례로 강의안에 나온 두 기업은?",a:"토요타, 코이토",m:{n:2,items:[["토요타","도요타","toyota"],["코이토","고이토","koito"]]},e:"토요타가 주식 1/5 소유·생산량 50% 구매 ↔ 코이토는 싼 가격에 부품 납품."},
+ {ch:9,t:"sa",s:28,q:"수직적 게이레츠 사례에서 토요타가 보유한 코이토 주식의 비율은?",a:"1/5",acc:["5분의1","5분의 1","오분의일","20%","20퍼센트","1/5소유"],e:"그리고 생산량의 50%를 구매. 1차 공급업체 175개, 2차 수천 개."},
+ {ch:9,t:"sa",s:27,q:"수평적 게이레츠가 일본 기업에게 가져온 결과 하나를 쓰시오.",a:"안정성 / 위험공유 / 장기고용 중 1개",m:{n:1,items:[["안정성","안정"],["위험공유","위험 공유","위험분담"],["장기고용","장기 고용"]]},e:"일본 소비자에게는 가격 상승."},
+ {ch:9,t:"sa",s:31,q:"공통의 목적을 위해 둘 이상의 개인·회사·단체·정부가 자원을 투입하는 협동체는?",a:"컨소시엄",acc:["consortium","연합체"],e:"예: 세마테크(미국 반도체 구제, 14개 기술기업)."},
+ {ch:9,t:"sa",s:31,q:"관계형 기업으로 이어지는 '전략적 제휴 진화의 다음 단계' 두 가지는?",a:"슈퍼제휴, 가상기업",m:{n:2,items:[["슈퍼제휴","슈퍼 제휴","super-alliance","superalliance"],["가상기업","가상 기업","virtual corporation"]]},e:"관계형 기업 = 서로 다른 산업·국가의 기업집단이 단일기업처럼 활동."},
+
+ {ch:10,t:"sa",s:16,q:"기업의 명성을 높이면서 제품 라인에 차별화된 정체성을 부여하는 브랜딩(예: 소니 워크맨)은?",a:"결합 브랜딩",acc:["계층적 브랜딩","결합(계층적) 브랜딩","결합 브랜딩(계층적 브랜딩)","combination branding","tiered branding"],e:"≒ 계층적 브랜딩."},
+ {ch:10,t:"sa",s:16,q:"서로 다른 기업이나 브랜드가 하나의 제품으로 결합되는 브랜딩 전략은?",a:"공동 브랜딩",acc:["공동브랜딩","코브랜딩","co-branding","cobranding"],e:"결합 브랜딩의 변형. 예: 곰표 콜라보."},
+
+ {ch:11,t:"sa",s:3,q:"일물일가의 법칙이 적용되는 '글로벌 시장' 제품의 예를 하나 쓰시오.",a:"집적회로(IC) / 석유 / 다이아몬드 / 항공기 중 1개",m:{n:1,items:[["집적회로","ic","반도체"],["석유"],["다이아몬드"],["항공기","비행기"]]},e:"맥주 같은 소비재는 개별국가 시장."},
+ {ch:11,t:"sa",s:5,q:"글로벌 가격전략 고려사항 중 관세·환율·반덤핑규정·이전가격 규정이 속하는 항목은?",a:"국제적인 제약 요소",acc:["국제적 제약 요소","국제적인 제약요소","국제적 제약요소","국제 제약 요소"],e:"나머지: 기업 목표 / 목표고객 특성 / 해외시장 경쟁 / 원가."},
+ {ch:11,t:"sa",s:6,q:"해외 경험이 많지 않은 수동적인 수출업자가 자주 사용하는 가격결정법은?",a:"단순원가가산법",acc:["단순 원가가산법","단순 원가 가산법","cost-plus","cost plus"],e:"경험 많은 쪽은 변동(유연) 원가가산법."},
+ {ch:11,t:"sa",s:6,q:"해외시장 상황을 반영해 경쟁력 있는 가격을 책정하며, 경험 많은 글로벌 마케터가 쓰는 가격결정법은?",a:"변동(유연) 원가가산법",acc:["변동 원가가산법","유연 원가가산법","변동원가가산법","유연원가가산법","flexible cost-plus"],e:"단순원가가산법은 수요·경쟁 고려 X."},
+ {ch:11,t:"sa",s:7,q:"수출가격 상승을 일으키는 총 생산비용 요소 6가지 중 3개를 쓰시오.",a:"목적지, 운송 방식, 관세, 각종 요금, 취급수수료, 서류작업비용 중 3개",m:{n:3,items:[["목적지"],["운송방식","운송 방식","운송"],["관세"],["각종요금","각종 요금","요금"],["취급수수료","취급 수수료","취급"],["서류작업비용","서류작업","서류 작업","서류"]]},e:"결과: 국경을 넘는 상품의 최종 판매가격 상승."},
+ {ch:11,t:"sa",s:9,q:"경쟁사의 모방에 앞서 시장을 포화 상태로 만드는 데 적합한 가격 전략은?",a:"시장침투가격",acc:["시장 침투 가격","시장침투","침투가격","침투 가격","market penetration pricing"],e:"초기 낮은 가격 → 서서히 상승, 경험곡선 이용."},
+ {ch:11,t:"sa",s:10,q:"해외시장에서 투자수익률을 높이고 제품개발비용을 빠르게 회수하려는 고가 전략은?",a:"스키밍",acc:["skimming","스키밍 가격","스키밍 가격 전략","초기고가전략","초기 고가 전략","프리미엄 가격"],e:"도입기에 적합. 혁신 소비자·초기 수용자에게 수요 한정."},
+ {ch:11,t:"sa",s:9,q:"축적생산량이 두 배로 늘 때마다 단위당 비용이 일정 비율로 떨어지는 것은?",a:"경험곡선",acc:["learning curve","학습곡선","경험 곡선"],e:"시장침투가격이 이용."},
+ {ch:11,t:"sa",s:14,q:"자국 통화 약세 때 가격을 유지하면 자국 통화로 환산해 얻는 수익은?",a:"횡재 수익",acc:["횡재수익","windfall revenue","windfall"],e:"또는 가격을 내려 점유율 확대."},
+ {ch:11,t:"sa",s:14,q:"자국 통화 강세(환율 하락)로 수출이 불리할 때의 대응 하나를 쓰시오.",a:"비가격 전략(품질·배송·A/S) / 생산 증가·원가 절감 / 강세 통화국으로 수출 증가 중 1개",m:{n:1,items:[["비가격","품질","배송","a/s","as개선"],["원가절감","원가 절감","생산증가","생산 증가","생산을증가"],["강세통화","강세 통화"]]},e:"가격 인하·가격 유지·횡재 수익은 약세 때."},
+ {ch:11,t:"sa",s:15,q:"인플레이션이 발생하는 원인 두 가지는?",a:"통화 공급의 증가, 국내 통화 평가 절하",m:{n:2,items:[["통화공급","통화 공급","통화량"],["평가절하","평가 절하"]]},e:"인플레이션 심한 나라: LIFO, 물가상승률에 맞춰 계속 가격 인상."},
+ {ch:11,t:"sa",s:16,q:"국외로 유출되는 이익을 통제하는 정부 규제는?",a:"이윤 이전 규제",acc:["이윤이전규제","이윤 이전규제","이익 이전 규제","profit transfer rule"],e:"그 밖에 수입 예치금 공탁, 보조금."},
+ {ch:11,t:"sa",s:16,q:"현지기업과 외국기업 중 현지 정부의 가격통제에 더 큰 영향을 받는 쪽은?",a:"외국기업",acc:["외국 기업","외국"],e:"함정 O/X로 자주 나와요."},
+ {ch:11,t:"sa",s:18,q:"국내 제조 완제품의 가격 경쟁력을 유지하려고 특정 부품을 해외에서 조달하는 대응은?",a:"소싱",acc:["sourcing","해외 소싱","해외소싱"],e:"중국 = 세계의 작업공장."},
+ {ch:11,t:"sa",s:18,q:"일본의 계층화된 유통구조 대신 미국식 창고매장을 도입해 성공한 기업은?",a:"토이저러스",acc:["토이져러스","toys r us","toysrus","토이자러스"],e:"표적시장 분석 → 유통구조의 합리화."},
+ {ch:11,t:"sa",s:19,q:"본국중심적 가격 전략에서 운송비와 수입 관세를 부담하는 쪽은?",a:"수입업자",acc:["수입자","수입 업자","importer"],e:"장점: 간편성, 적은 추가비용 / 단점: 각 국가 시장에 대응 못 함."},
+ {ch:11,t:"sa",s:20,q:"현지시장중심 가격전략의 단점 두 가지는?",a:"기업 내부 지식·경험의 사용 제한, 중개거래 문제",m:{n:2,items:[["지식","경험"],["중개거래","중개 거래","arbitrage"]]},e:"장점: 탄력성 작으면 비싸게·크면 싸게, 시장별 이윤 최적화."},
+ {ch:11,t:"sa",s:21,q:"본사가 전 세계 통일 원칙을 정하고 구체적 적용은 현지에 맞게 조정하는 가격 전략은?",a:"세계중심적 가격 전략",acc:["세계중심적","세계중심적 가격전략","세계 중심적 가격 전략","세계중심"],e:"단일 가격도, 국가 관리자 자체 설정도 아닌 중간적 입장."},
+ {ch:11,t:"sa",s:22,q:"비공식 판매자·조직에 의해 다른 나라로 수출되어 판매되는 정식 제품(회색시장 상품)을 다른 말로?",a:"병행 수입품",acc:["병행수입품","병행수입","병행 수입","parallel importing"],e:"공급 부족, 스키밍 가격, 큰 이윤일 때 활발."},
+ {ch:11,t:"sa",s:22,q:"회색시장의 문제점 5가지 중 3개를 쓰시오.",a:"독점권 훼손, 무임승차, 유통망과의 관계 손상, 기업 가격 정책 손상, 명성과 법적 책임 중 3개",m:{n:3,items:[["독점권"],["무임승차"],["유통망"],["가격정책","가격 정책"],["명성","법적책임","법적 책임"]]},e:"현지시장 중심 가격결정을 하는 기업에서 발생."},
+ {ch:11,t:"sa",s:23,q:"미국에서 덤핑을 인정하려면 가격의 차이와 함께 무엇이 입증되어야 하는가?",a:"산업의 피해",acc:["산업 피해","산업피해","피해","산업의 손해","산업 손해"],e:"덤핑 판정은 현지 법정에서(주관적)."},
+ {ch:11,t:"sa",s:24,q:"반덤핑 대응전략 두 가지는?",a:"제품 차별화, 비가격 전략의 활용",m:{n:2,items:[["차별화"],["비가격"]]},e:"제품 차별화 = '유사한 제품' 항목 회피."},
+ {ch:11,t:"sa",s:24,q:"가격 인하와 본질적으로 같은 효과를 내는 비가격 전략은?",a:"신용거래 기간의 연장",acc:["신용거래 기간 연장","신용거래기간연장","신용거래 연장","신용거래기간 연장","외상 기간 연장"],e:"그 밖에 판매비용 일부 보전, 리베이트."},
+ {ch:11,t:"sa",s:26,q:"국제이전가격 문제는 세율이 어떤 나라의 자회사에서 이익을 내는 것이 유리해서 생기는가?",a:"세율이 낮은 나라",acc:["낮은 나라","낮은","저세율 국가","세율 낮은 나라","세율이 낮은 국가","낮은 국가"],e:"관세 절감, 송금 규제 회피에도 사용 → 각국 정부가 감시."}
+];
+const KEY='note-sa-v1',CH=[8,9,10,11];
+let st={R:{},seed:null,f:0};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(seed){const r=rng(seed),o=Q.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+/* 보기 순서를 문항마다 고정된 방식으로 섞어 정답 위치를 고르게 */
+Q.forEach((q,k)=>{if(q.t!=='mc')return;const r=rng(7919*(k+1)),o=q.c.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q.c=o.map(i=>q.c[i]);q.a=o.indexOf(q.a)});
+if(st.seed==null){st.seed=Date.now()%1e9;save()}
+let base=shuffled(st.seed),order=[],pos=0,done=false,retry=null;
+const R=()=>st.R;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ans=q=>q.t==='tf'?(q.a?'참':'거짓'):q.t==='sa'?q.a:`${q.a+1}번 ${q.c[q.a]}`;
+const norm=x=>String(x).toLowerCase().replace(/[\s()\[\]·'’\-_.,]/g,'');
+const keys=q=>[q.a,q.a.replace(/\(.*?\)/g,''),...(q.acc||[])].map(norm);
+const grade=(q,g)=>{const n=norm(g);if(!n)return{ok:false};
+  if(q.m){const h=q.m.items.filter(it=>it.some(k=>n.includes(norm(k)))).length;return{ok:h>=q.m.n,h}}
+  return{ok:keys(q).includes(n)}};
+const TYPE={tf:'O/X',mc:'객관식',sa:'단답형'};
+const pad=n=>String(n).padStart(2,'0');
+function build(){order=retry||base.filter(i=>!st.f||Q[i].ch===st.f);if(pos>=order.length)pos=0}
+function bars(){
+  $('bars').innerHTML=CH.map(c=>{const qs=Q.map((q,i)=>i).filter(i=>Q[i].ch===c),o=qs.filter(i=>R()[i]&&R()[i].ok).length,x=qs.filter(i=>R()[i]&&!R()[i].ok).length;
+    return `<div class="bar"><b>Ch.${pad(c)}<span>${o}/${qs.length}</span></b><div class="track" role="img" aria-label="Ch.${pad(c)} 정답 ${o}, 오답 ${x}, 전체 ${qs.length}"><i class="o" style="width:${o/qs.length*100}%"></i><i class="x" style="width:${x/qs.length*100}%"></i></div></div>`}).join('');
+  $('chips').innerHTML=[0,...CH].map(c=>`<button data-f="${c}" aria-pressed="${!retry&&st.f===c}">${c?'Ch.'+pad(c):'전체 섞기'}</button>`).join('')+(retry?'<button aria-pressed="true" data-f="r">틀린 문제</button>':'');
+}
+function render(){
+  bars();
+  $('dots').innerHTML=order.map((qi,i)=>{const r=R()[qi];return `<button data-i="${i}" class="${r?(r.ok?'ok':'no'):''} ${!done&&i===pos?'cur':''}" aria-label="${i+1}번">${i+1}</button>`}).join('');
+  if(done)return renderEnd();
+  const qi=order[pos],q=Q[qi],r=R()[qi];
+  const opts=q.t==='sa'
+    ?`<form class="sa" id="saf"><input id="sai" type="text" autocomplete="off" placeholder="${q.m&&q.m.n>1?'쉼표로 구분해 입력':'답을 입력하세요'}" aria-label="답 입력" ${r?`value="${esc(r.g)}" disabled`:''}><button class="pri" ${r?'disabled':''}>제출</button></form>${r&&!r.ok&&!r.own?'<button id="own" class="own">내 답도 맞아요 (정답 인정)</button>':''}`
+    :q.t==='tf'
+    ?`<div class="opts tf">${[true,false].map(v=>{let c='';if(r){if(v===q.a)c='right';else if(r.g===v)c='wrong'}return `<button data-v="${v}" class="${c}" ${r?'disabled':''}>${v?'참':'거짓'}</button>`}).join('')}</div>`
+    :`<div class="opts">${q.c.map((c,i)=>{let k='';if(r){if(i===q.a)k='right';else if(r.g===i)k='wrong'}return `<button data-v="${i}" class="${k}" ${r?'disabled':''}><span class="n">${i+1}</span><span>${esc(c)}</span></button>`}).join('')}</div>`;
+  const fb=r?`<div class="fb ${r.ok?'ok':'no'}"><strong>${r.ok?(r.own?'정답 (인정)':'정답'):'오답'}</strong>${q.t==='sa'?`내 답: ${esc(r.g)}<br>`:''}${q.m?`맞힌 항목 ${r.h||0}개 / 필요 ${q.m.n}개<br>`:''}정답: ${esc(ans(q))}<br>${esc(q.e)}${q.trap?`<br><span class="trap">함정: ${esc(q.trap)}</span>`:''}</div>
+    <figure><img src="slides/c${pad(q.ch)}-s${pad(q.s)}.jpg" alt="강의안 Ch.${pad(q.ch)} 슬라이드 ${q.s}" loading="lazy"><figcaption>근거: 강의안 Ch.${pad(q.ch)} 슬라이드 ${q.s}</figcaption></figure>`:'';
+  $('card').innerHTML=`<div class="qh"><span><span class="tag">Ch.${pad(q.ch)}</span> · ${TYPE[q.t]} · 슬라이드 ${q.s}</span><span>${pos+1} / ${order.length}</span></div>
+  <p class="qt">${esc(q.q)}</p>${opts}${fb}
+  <div class="nav"><button id="prev" ${pos?'':'disabled'}>← 이전</button>${pos<order.length-1?'<button id="next" class="'+(r?'pri':'')+'">다음 →</button>':'<button id="fin" class="pri">결과 보기</button>'}</div>`;
+}
+function renderEnd(){
+  const got=order.filter(i=>R()[i]),ok=got.filter(i=>R()[i].ok).length,wrong=got.filter(i=>!R()[i].ok);
+  const pct=order.length?Math.round(ok/order.length*100):0;
+  $('card').innerHTML=`<div class="end"><div class="big">${ok} / ${order.length}</div><p class="sub">${pct}점 환산${order.length-got.length?` · 안 푼 문제 ${order.length-got.length}개`:''} · ${wrong.length?'위 막대에서 빨간 칸이 많은 단원이 약점이에요':'모두 맞혔어요!'}</p>
+  <div class="row">${wrong.length?'<button class="pri" id="retry">틀린 문제만 다시</button>':''}<button id="again">새로 섞어서 처음부터</button></div>
+  ${wrong.length?`<div class="list">${wrong.map(i=>`<div><b>Ch.${pad(Q[i].ch)} 슬라이드 ${Q[i].s}</b> · ${esc(Q[i].q)}<br>정답: ${esc(ans(Q[i]))}</div>`).join('')}</div>`:''}</div>`;
+}
+$('card').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='own'){const qi=order[pos];st.R[qi].ok=true;st.R[qi].own=true;save();return render()}
+  if(b.id==='prev'){pos--;return render()}
+  if(b.id==='next'){pos++;return render()}
+  if(b.id==='fin'){done=true;return render()}
+  if(b.id==='again'){order.forEach(i=>delete st.R[i]);if(!st.f&&!retry){st.seed=Date.now()%1e9;base=shuffled(st.seed)}retry=null;save();pos=0;done=false;build();return render()}
+  if(b.id==='retry'){retry=order.filter(i=>R()[i]&&!R()[i].ok);retry.forEach(i=>delete st.R[i]);save();pos=0;done=false;build();return render()}
+  if(b.dataset.v!==undefined){const qi=order[pos],q=Q[qi];if(R()[qi])return;const g=q.t==='tf'?b.dataset.v==='true':+b.dataset.v;st.R[qi]={g,ok:g===q.a};save();render()}
+});
+$('card').addEventListener('submit',e=>{e.preventDefault();const qi=order[pos],q=Q[qi];if(R()[qi])return;const g=$('sai').value.trim();if(!g){$('sai').focus();return}const G=grade(q,g);st.R[qi]={g,ok:G.ok,h:G.h};save();render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f==='r')return;st.f=+b.dataset.f;retry=null;save();pos=0;done=false;build();render()});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=+b.dataset.i;done=false;render()});
+document.addEventListener('keydown',e=>{if(done||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'&&pos<order.length-1){pos++;render()}if(e.key==='ArrowLeft'&&pos>0){pos--;render()}});
+build();
+/* 처음 열면 아직 안 푼 첫 문제로 */
+const fi=order.findIndex(i=>!R()[i]);if(fi>0)pos=fi;
+render();
+}
+</script>
+</body>
+</html>
