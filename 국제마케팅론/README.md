@@ -10,6 +10,7 @@
 - `취약부분/` — 틀린 문제 관련 강의안 정리, 아티팩트 문제
   - `quiz09/` — Ch.09 진입방식 집중 문제 22문항 (https://claude.ai/artifact/ND8NRGekh6EBmFeGz8bKTX)
   - `quiz_all/` — Ch.07–11 혼합 실전 문제 71문항 (O/X·객관식·단답형, https://claude.ai/artifact/NKmrddz6bkWvzzJ6a5P4Gh)
+- `복습노트.md` — 직접 정리한 복습 노트 (단원별, 강의안 대조 보충 포함)
 - `study/data/chXX.js` — 단원별 문제/카드 데이터 (새 단원은 파일 추가 후 index.html에 `<script>` 한 줄 추가)
 
 ## 진행
